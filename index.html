@@ -1461,46 +1461,6 @@ function getComparisonState() {
   return { enabled: true, cFrom, cTo, rows: getFilteredRows(cFrom, cTo, false) };
 }
 
-function getFilteredRows(overrideDateFrom = null, overrideDateTo = null) {
-  const dF = overrideDateFrom !== null ? overrideDateFrom : document.getElementById('filterDateFrom').value;
-  const dT = overrideDateTo !== null ? overrideDateTo : document.getElementById('filterDateTo').value;
-
-  const custArr = multiSelects.filterCustomer ? multiSelects.filterCustomer.getSelected() : [];
-  const execArr = multiSelects.filterExec ? multiSelects.filterExec.getSelected() : [];
-  const catArr = multiSelects.filterCategory ? multiSelects.filterCategory.getSelected() : [];
-  const grArr = multiSelects.filterGrade ? multiSelects.filterGrade.getSelected() : [];
-  const itemArr = multiSelects.filterItemName ? multiSelects.filterItemName.getSelected() : [];
-  const widthArr = multiSelects.filterWidth ? multiSelects.filterWidth.getSelected() : [];
-  const lengthArr = multiSelects.filterLength ? multiSelects.filterLength.getSelected() : [];
-  const availArr = multiSelects.filterAvail ? multiSelects.filterAvail.getSelected() : [];
-  const statusArr = multiSelects.filterStatus ? multiSelects.filterStatus.getSelected() : [];
-
-  return activeRows.filter(r => {
-    if (dF && r.date < dF) return false;
-    if (dT && r.date > dT) return false;
-    if (custArr.length > 0 && !custArr.includes(r.customer)) return false;
-    if (execArr.length > 0 && !execArr.includes(r.salesExec)) return false;
-    if (catArr.length > 0 && !catArr.includes(r.category)) return false;
-    if (grArr.length > 0 && !grArr.includes(r.grade)) return false;
-    if (itemArr.length > 0 && !itemArr.includes(r.itemName)) return false;
-    if (widthArr.length > 0 && !widthArr.includes(r.width)) return false;
-    if (lengthArr.length > 0 && !lengthArr.includes(r.length)) return false;
-    if (availArr.length > 0 && !availArr.includes(r.avail)) return false;
-    if (statusArr.length > 0 && !statusArr.includes(r.status)) return false;
-    return true;
-  });
-}
-
-function getComparisonState() {
-  const enabled = document.getElementById('filterCompare').checked;
-  const cFrom = document.getElementById('compareDateFrom').value;
-  const cTo = document.getElementById('compareDateTo').value;
-  if (!enabled || !cFrom || !cTo) {
-    return { enabled: false, cFrom, cTo, rows: [] };
-  }
-  return { enabled: true, cFrom, cTo, rows: getFilteredRows(cFrom, cTo) };
-}
-
 function formatVarHtml(curr, prev, decimals = 0, suffix = '') {
   const diff = curr - prev;
   const pct = prev !== 0 ? (diff / Math.abs(prev)) * 100 : (curr !== 0 ? 100 : 0);
@@ -2172,6 +2132,25 @@ function renderWatchlistConfig(stateKey) {
   });
 }
 
+function initWatchlistSorts() {
+  Object.keys(WATCHLIST_CONFIGS).forEach(stateKey => {
+    const cfg = WATCHLIST_CONFIGS[stateKey];
+    document.querySelectorAll(`#${cfg.theadId} th[data-sort]`).forEach(th => {
+      th.addEventListener('click', () => {
+        const k = th.getAttribute('data-sort');
+        const st = tableState[stateKey];
+        if (st.sortKey === k) {
+          st.sortDir = st.sortDir === 'asc' ? 'desc' : 'asc';
+        } else {
+          st.sortKey = k;
+          st.sortDir = (k === 'name' || k === 'reason') ? 'asc' : (k === 'count60' ? 'asc' : 'desc');
+        }
+        renderWatchlistConfig(stateKey);
+      });
+    });
+  });
+}
+
 // =================== N-WAY BUILDER (UP TO 7 HEADERS, QTY BASIS) ===================
 const NWAY_DIMS = [
   { key: 'customer', label: 'CustomerName' },
@@ -2236,6 +2215,12 @@ function renderNWayPage() {
       return `<td ${isCfDim ? `data-cf-dim="${esc(dimKey)}" data-cf-val="${esc(v)}"` : ''} class="py-2.5 px-3 ${j === 0 ? 'font-semibold text-slate-900' : 'text-slate-700'} ${isCfDim ? 'cursor-pointer hover:underline decoration-blue-600' : ''} ${isCfActive ? 'bg-blue-100/80 font-bold text-blue-950' : ''}">${esc(disp)}</td>`;
     }).join('')}
     <td class="py-2.5 px-3 text-right font-bold">${fmt(it.totalQty, 2)}${inlineVarBadge(it.totalQty, it.compQty, 2)}</td>
+    ${activeCompState.enabled ? `<td class="py-2.5 px-3 text-right font-bold ${it.varQty > 0 ? 'text-emerald-700' : it.varQty < 0 ? 'text-rose-700' : 'text-slate-600'}">${it.varQty > 0 ? '+' : ''}${fmt(it.varQty, 2)} (${it.varQtyPct > 0 ? '+' : ''}${it.varQtyPct.toFixed(1)}%)</td>` : ''}
+    <td class="py-2.5 px-3 text-right text-emerald-700 font-semibold">${fmt(it.confQty, 2)}${inlineVarBadge(it.confQty, it.compConfQty, 2)}</td>
+    <td class="py-2.5 px-3 text-right">${it.avgRate > 0 ? '₹' + fmt(it.avgRate, 2) : '-'}${inlineVarBadge(it.avgRate, it.compAvgRate, 2, '₹')}</td>
+    <td class="py-2.5 px-3 text-right font-semibold text-blue-900">${it.convPct.toFixed(1)}%${inlineVarBadge(it.convPct, it.compConvPct, 1, '%')}</td>
+  </tr>`).join('');
+
   tbody.querySelectorAll('[data-cf-dim]').forEach(cell => {
     cell.addEventListener('click', (ev) => {
       ev.stopPropagation();
@@ -2398,6 +2383,13 @@ function renderCustomerIntelPage() {
       if (expandedCustomers.has(cust)) {
         icon.textContent = '−';
         if (detailRow) detailRow.classList.remove('hidden');
+      } else {
+        icon.textContent = '+';
+        if (detailRow) detailRow.classList.add('hidden');
+      }
+    });
+  });
+
   tbody.querySelectorAll('.cf-inline-btn, .detail-row [data-cf-dim]').forEach(el => {
     el.addEventListener('click', (ev) => {
       ev.stopPropagation();
@@ -2491,6 +2483,14 @@ function renderCustomerIntel(rows) {
 // =================== SALES EXECUTIVE PERFORMANCE & RATE COMPARISON ===================
 function renderExecPerfPage() {
   const st = tableState.execPerf;
+  if (!st.data.length) {
+    document.getElementById('execPerfTbody').innerHTML = `<tr><td colspan="7" class="py-5 text-center text-slate-400">No executive data in selection.</td></tr>`;
+    renderPaginationBar('execPerfPagination', 'execPerf', renderExecPerfPage);
+    return;
+  }
+  const sorted = [...st.data].sort((a, b) => compareVals(a[st.sortKey], b[st.sortKey], st.sortDir));
+  const start = (st.page - 1) * PAGE_SIZE;
+  const pageRows = sorted.slice(start, start + PAGE_SIZE);
   const tb = document.getElementById('execPerfTbody');
   tb.innerHTML = pageRows.map(e => {
     const active = hasActiveCrossFilter('salesExec', e.name);
