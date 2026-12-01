@@ -925,22 +925,6 @@ function parseIsoDayUtcMs(isoStr) {
   }
   return Date.UTC(parseInt(m[1], 10), parseInt(m[2], 10) - 1, parseInt(m[3], 10));
 }
-  const s = String(raw).trim();
-  const isoMatch = s.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})/);
-  if (isoMatch) return `${isoMatch[1]}-${isoMatch[2].padStart(2,'0')}-${isoMatch[3].padStart(2,'0')}`;
-
-  // Day-first format: DD/MM/YYYY or D/M/YYYY (also supports DD-MM-YYYY)
-  const dmyMatch = s.match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})/);
-  if (dmyMatch) {
-    const d = parseInt(dmyMatch[1], 10);
-    const m = parseInt(dmyMatch[2], 10);
-    const y = parseInt(dmyMatch[3], 10);
-    return `${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
-  }
-  const d = new Date(s);
-  if (!Number.isNaN(d.getTime())) return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-  return s;
-}
 
 function fmtDateDMY(isoStr) {
   if (!isoStr || isoStr === '-') return isoStr || '-';
