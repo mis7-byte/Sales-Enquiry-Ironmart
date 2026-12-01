@@ -876,17 +876,26 @@ function parseDateISO(raw) {
     }
   }
 
-  // 2. Strictly day-first DD/MM/YYYY, D/M/YYYY, DD-MM-YYYY, or DD.MM.YYYY (with optional time)
-  const dmyMatch = s.match(/^(\d{1,2})[-/.](\d{1,2})[-/.](\d{4})(?:\s|$|T)/);
-  if (dmyMatch) {
-    const day = parseInt(dmyMatch[1], 10);
-    const month = parseInt(dmyMatch[2], 10);
-    const year = parseInt(dmyMatch[3], 10);
+  // 2. Slash/dash/dot dates: handle DD/MM/YYYY or MM/DD/YYYY safely (favoring DD/MM/YYYY for Indian sheets, while supporting unambiguous MM/DD/YYYY when day > 12 in middle)
+  const partsMatch = s.match(/^(\d{1,2})[-/.](\d{1,2})[-/.](\d{4})(?:\s|$|T)/);
+  if (partsMatch) {
+    const first = parseInt(partsMatch[1], 10);
+    const second = parseInt(partsMatch[2], 10);
+    const year = parseInt(partsMatch[3], 10);
 
-    if (month >= 1 && month <= 12 && day >= 1 && day <= 31) {
-      const check = new Date(Date.UTC(year, month - 1, day));
-      if (check.getUTCFullYear() === year && check.getUTCMonth() === month - 1 && check.getUTCDate() === day) {
-        return `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+    // If first > 12, it must be DD/MM/YYYY
+    if (first > 12 && second >= 1 && second <= 12 && first <= 31) {
+      const check = new Date(Date.UTC(year, second - 1, first));
+      if (check.getUTCFullYear() === year && check.getUTCMonth() === second - 1 && check.getUTCDate() === first) {
+        return `${year}-${String(second).padStart(2, '0')}-${String(first).padStart(2, '0')}`;
+      }
+    }
+
+    // Standard DD/MM/YYYY
+    if (second >= 1 && second <= 12 && first >= 1 && first <= 31) {
+      const check = new Date(Date.UTC(year, second - 1, first));
+      if (check.getUTCFullYear() === year && check.getUTCMonth() === second - 1 && check.getUTCDate() === first) {
+        return `${year}-${String(second).padStart(2, '0')}-${String(first).padStart(2, '0')}`;
       }
     }
   }
@@ -1271,8 +1280,8 @@ function buildEnrichedRecords(rows) {
     const basisDate = lc || la;
     let days = 0;
     const basisMs = parseIsoDayUtcMs(basisDate);
-    if (Number.isFinite(maxMs) && Number.isFinite(basisMs) && maxMs >= basisMs) {
-      days = Math.round((maxMs - basisMs) / 86400000);
+    if (Number.isFinite(maxMs) && Number.isFinite(basisMs)) {
+      days = Math.max(0, Math.round((maxMs - basisMs) / 86400000));
     }
     return {
       ...r,
@@ -2041,8 +2050,8 @@ function renderWatchlistTables(rows) {
     const gc = globalCustMap.get(k) || { lastConf: '', lastAny: '', confirmedCount: 0 };
     const basisDate = gc.lastConf || gc.lastAny;
     const basisMs = parseIsoDayUtcMs(basisDate);
-    const daysSinceConf = (Number.isFinite(refMs) && Number.isFinite(basisMs) && refMs >= basisMs)
-      ? Math.round((refMs - basisMs) / 86400000)
+    const daysSinceConf = (Number.isFinite(refMs) && Number.isFinite(basisMs))
+      ? Math.max(0, Math.round((refMs - basisMs) / 86400000))
       : 0;
 
     // 1. Lost Customers (> 90 Days)
