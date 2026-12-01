@@ -876,25 +876,26 @@ function parseDateISO(raw) {
     }
   }
 
-  // 2. Slash/dash/dot dates: handle DD/MM/YYYY or MM/DD/YYYY safely (favoring DD/MM/YYYY for Indian sheets, while supporting unambiguous MM/DD/YYYY when day > 12 in middle)
+  // 2. Slash/dash/dot dates in Google Sheet come as MM/DD/YYYY (e.g., 7/1/2026 = July 1, 2026);
+  // if the first part is > 12 (unambiguous DD/MM/YYYY), fall back to DD/MM/YYYY.
   const partsMatch = s.match(/^(\d{1,2})[-/.](\d{1,2})[-/.](\d{4})(?:\s|$|T)/);
   if (partsMatch) {
     const first = parseInt(partsMatch[1], 10);
     const second = parseInt(partsMatch[2], 10);
     const year = parseInt(partsMatch[3], 10);
 
-    // If first > 12, it must be DD/MM/YYYY
-    if (first > 12 && second >= 1 && second <= 12 && first <= 31) {
-      const check = new Date(Date.UTC(year, second - 1, first));
-      if (check.getUTCFullYear() === year && check.getUTCMonth() === second - 1 && check.getUTCDate() === first) {
-        return `${year}-${String(second).padStart(2, '0')}-${String(first).padStart(2, '0')}`;
+    // Primary MM/DD/YYYY interpretation
+    if (first >= 1 && first <= 12 && second >= 1 && second <= 31) {
+      const checkMdy = new Date(Date.UTC(year, first - 1, second));
+      if (checkMdy.getUTCFullYear() === year && checkMdy.getUTCMonth() === first - 1 && checkMdy.getUTCDate() === second) {
+        return `${year}-${String(first).padStart(2, '0')}-${String(second).padStart(2, '0')}`;
       }
     }
 
-    // Standard DD/MM/YYYY
-    if (second >= 1 && second <= 12 && first >= 1 && first <= 31) {
-      const check = new Date(Date.UTC(year, second - 1, first));
-      if (check.getUTCFullYear() === year && check.getUTCMonth() === second - 1 && check.getUTCDate() === first) {
+    // Fallback DD/MM/YYYY when day > 12 is in the first position
+    if (first > 12 && first <= 31 && second >= 1 && second <= 12) {
+      const checkDmy = new Date(Date.UTC(year, second - 1, first));
+      if (checkDmy.getUTCFullYear() === year && checkDmy.getUTCMonth() === second - 1 && checkDmy.getUTCDate() === first) {
         return `${year}-${String(second).padStart(2, '0')}-${String(first).padStart(2, '0')}`;
       }
     }
