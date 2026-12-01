@@ -1,9 +1,11 @@
+HTML icon
+Ironmart_Enquiry_Dashboard
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-<title>Ironmart Pvt Ltd — Executive Dashboard</title>
+<title>Ironmart Pvt Ltd — Executive Enquiry Dashboard</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
@@ -32,13 +34,11 @@ body { font-family:'Inter',sans-serif; background:#f8fafc; color:#0f172a; }
 }
 @media print {
   .no-print { display:none !important; }
-  body { background:#fff !important; font-size:10pt; }
+  body { background:#fff !important; font-size:9.5pt; }
   section, .card-section { break-inside:avoid; page-break-inside:avoid; box-shadow:none !important; border:1px solid #cbd5e1 !important; }
   .table-scroll { overflow:visible !important; max-height:none !important; }
 }
 #loadingOverlay { backdrop-filter: blur(4px); }
-.delta-up { color: #15803d; font-size: 0.75rem; font-weight: 600; margin-left: 4px; }
-.delta-down { color: #b91c1c; font-size: 0.75rem; font-weight: 600; margin-left: 4px; }
 </style>
 </head>
 <body class="min-h-screen flex flex-col bg-slate-50 text-slate-900">
@@ -55,7 +55,7 @@ body { font-family:'Inter',sans-serif; background:#f8fafc; color:#0f172a; }
 <!-- HEADER -->
 <header class="bg-white border-b border-slate-200 z-30 shadow-xs">
   <div class="max-w-[1800px] mx-auto px-3 sm:px-6 lg:px-8 py-3 sm:py-4 space-y-3">
-    
+
     <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 pb-3 border-b border-slate-100">
       <!-- BRANDING & LOGO -->
       <div class="flex items-center gap-3.5 sm:gap-4 min-w-0">
@@ -68,30 +68,31 @@ body { font-family:'Inter',sans-serif; background:#f8fafc; color:#0f172a; }
         <div class="h-9 w-px bg-slate-200 shrink-0"></div>
         <div class="min-w-0">
           <div class="flex flex-wrap items-center gap-2">
-            <span class="text-[10px] sm:text-xs font-extrabold uppercase tracking-widest text-slate-500"></span>
+            <span class="text-[10px] sm:text-xs font-extrabold uppercase tracking-widest text-slate-500">EnquiryMaster</span>
             <span class="text-slate-300 hidden sm:inline">|</span>
-            <span id="datasetBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] sm:text-xs font-semibold bg-amber-50 text-amber-900 border border-amber-200 truncate max-w-[240px] sm:max-w-none">
+            <span id="datasetBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] sm:text-xs font-semibold bg-amber-50 text-amber-900 border border-amber-200 truncate max-w-[260px] sm:max-w-none">
               Connecting to Google Sheet…
             </span>
           </div>
-          <h1 class="text-base sm:text-xl lg:text-2xl font-bold tracking-tight text-slate-900 leading-tight mt-0.5">Executive Dashboard</h1>
+          <h1 class="text-base sm:text-xl lg:text-2xl font-bold tracking-tight text-slate-900 leading-tight mt-0.5">Executive Enquiry &amp; Conversion Dashboard</h1>
         </div>
       </div>
-      
+
       <!-- ACTION BUTTONS -->
       <div class="flex flex-wrap items-center gap-2 shrink-0 no-print">
         <button id="syncSheetBtn" type="button" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-semibold shadow-xs transition active:scale-[0.98]">
           <svg id="syncIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
-          <span>Sync Google Sheet</span>
+          <span>Sync Data</span>
         </button>
-        <label for="fileInput" title="Fallback: Upload local Excel/CSV if offline" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-dashed border-slate-300 hover:border-blue-600 bg-white hover:bg-blue-50/40 text-xs sm:text-sm font-semibold text-slate-700 cursor-pointer transition active:scale-[0.98]">
+        <label for="fileInput" title="Upload local Excel or CSV file" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-dashed border-slate-300 hover:border-blue-600 bg-white hover:bg-blue-50/40 text-xs sm:text-sm font-semibold text-slate-700 cursor-pointer transition active:scale-[0.98]">
           <svg class="w-4 h-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
-          <span id="uploadFileName">Local File</span>
+          <span id="uploadFileName">Upload File</span>
           <input id="fileInput" type="file" accept=".xlsx,.xls,.csv" class="hidden" />
         </label>
-        <button id="resetFiltersBtn" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 text-xs sm:text-sm font-semibold active:scale-[0.98]">Reset</button>
-        <button id="exportPdfBtn" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-blue-900 hover:bg-blue-800 text-white text-xs sm:text-sm font-semibold shadow-xs active:scale-[0.98]">
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg> PDF
+        <button id="resetFiltersBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 text-xs sm:text-sm font-semibold active:scale-[0.98]">Reset</button>
+        <button id="exportPdfBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-blue-900 hover:bg-blue-800 text-white text-xs sm:text-sm font-semibold shadow-xs active:scale-[0.98]">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+          <span>Export PDF</span>
         </button>
       </div>
     </div>
@@ -101,136 +102,139 @@ body { font-family:'Inter',sans-serif; background:#f8fafc; color:#0f172a; }
       <button id="closeBannerBtn" type="button" class="opacity-70 hover:opacity-100 font-bold px-1">&times;</button>
     </div>
 
-    <!-- FILTERS -->
+    <!-- MOBILE FILTER TOGGLE -->
     <div class="flex items-center justify-between gap-2 lg:hidden no-print">
-      <button id="toggleFiltersBtn" class="flex-1 px-3 py-2 rounded-lg bg-slate-100 text-slate-800 text-xs font-semibold flex items-center justify-center gap-1.5">
+      <button id="toggleFiltersBtn" type="button" class="flex-1 px-3 py-2 rounded-lg bg-slate-100 text-slate-800 text-xs font-semibold flex items-center justify-center gap-1.5">
         <span id="toggleFiltersLabel">Show Filters</span>
       </button>
     </div>
 
-    <div id="filterGrid" class="hidden lg:grid filter-grid grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-10 gap-2.5 no-print">
+    <!-- MULTI-SELECT FILTERS (From Date, To Date, CustomerName, SalesExecutive, Category, Grade, ItemName/Thickness, Width, Length, Material Availability, Status + Compare) -->
+    <div id="filterGrid" class="hidden lg:grid filter-grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2.5 no-print">
       <div class="flex flex-col">
-        <label class="text-[10px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Start Date</label>
+        <label class="text-[10px] font-semibold uppercase tracking-wider text-slate-500 mb-1">From Date</label>
         <div class="relative flex items-center">
-          <input id="filterDateFromText" type="text" placeholder="DD/MM/YYYY" maxlength="10" class="w-full rounded-lg border border-slate-300 bg-white pl-2 pr-7 py-1.5 text-xs sm:text-sm text-slate-800 tabular-nums focus:outline-none focus:ring-2 focus:ring-blue-800" />
+          <input id="filterDateFromText" type="text" placeholder="MM/DD/YYYY" maxlength="10" class="w-full rounded-lg border border-slate-300 bg-white pl-2 pr-7 py-1.5 text-xs sm:text-sm text-slate-800 tabular-nums focus:outline-none focus:ring-2 focus:ring-blue-800" />
           <input id="filterDateFrom" type="date" tabindex="-1" class="sr-only" />
-          <button type="button" data-picker-for="filterDateFrom" title="Pick Start Date" class="date-picker-trigger absolute right-1.5 text-slate-400 hover:text-blue-800 p-0.5">
+          <button type="button" data-picker-for="filterDateFrom" title="Pick From Date" class="date-picker-trigger absolute right-1.5 text-slate-400 hover:text-blue-800 p-0.5">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
           </button>
         </div>
       </div>
+
       <div class="flex flex-col">
-        <label class="text-[10px] font-semibold uppercase tracking-wider text-slate-500 mb-1">End Date</label>
+        <label class="text-[10px] font-semibold uppercase tracking-wider text-slate-500 mb-1">To Date</label>
         <div class="relative flex items-center">
-          <input id="filterDateToText" type="text" placeholder="DD/MM/YYYY" maxlength="10" class="w-full rounded-lg border border-slate-300 bg-white pl-2 pr-7 py-1.5 text-xs sm:text-sm text-slate-800 tabular-nums focus:outline-none focus:ring-2 focus:ring-blue-800" />
+          <input id="filterDateToText" type="text" placeholder="MM/DD/YYYY" maxlength="10" class="w-full rounded-lg border border-slate-300 bg-white pl-2 pr-7 py-1.5 text-xs sm:text-sm text-slate-800 tabular-nums focus:outline-none focus:ring-2 focus:ring-blue-800" />
           <input id="filterDateTo" type="date" tabindex="-1" class="sr-only" />
-          <button type="button" data-picker-for="filterDateTo" title="Pick End Date" class="date-picker-trigger absolute right-1.5 text-slate-400 hover:text-blue-800 p-0.5">
+          <button type="button" data-picker-for="filterDateTo" title="Pick To Date" class="date-picker-trigger absolute right-1.5 text-slate-400 hover:text-blue-800 p-0.5">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
           </button>
         </div>
       </div>
-      <div class="flex flex-col col-span-2 sm:col-span-1">
-        <label class="text-[10px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Customer Name</label>
-        <input id="filterCustomer" list="customerDatalist" type="text" placeholder="Search…" class="rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-xs sm:text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-800" />
-        <datalist id="customerDatalist"></datalist>
-      </div>
-      
-      <!-- Multi-select dropdowns -->
+
       <div class="flex flex-col">
-        <label class="text-[10px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Sales Exec</label>
+        <label class="text-[10px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Customer Name</label>
+        <div id="filterCustomer" class="relative"></div>
+      </div>
+
+      <div class="flex flex-col">
+        <label class="text-[10px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Sales Executive</label>
         <div id="filterExec" class="relative"></div>
       </div>
+
       <div class="flex flex-col">
         <label class="text-[10px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Category</label>
         <div id="filterCategory" class="relative"></div>
       </div>
+
       <div class="flex flex-col">
         <label class="text-[10px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Grade</label>
         <div id="filterGrade" class="relative"></div>
       </div>
+
       <div class="flex flex-col">
-        <label class="text-[10px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Item Name</label>
+        <label class="text-[10px] font-semibold uppercase tracking-wider text-slate-500 mb-1">ItemName (Thickness)</label>
         <div id="filterItemName" class="relative"></div>
       </div>
+
       <div class="flex flex-col">
-        <label class="text-[10px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Size</label>
-        <div id="filterSize" class="relative"></div>
+        <label class="text-[10px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Width</label>
+        <div id="filterWidth" class="relative"></div>
       </div>
+
       <div class="flex flex-col">
-        <label class="text-[10px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Through</label>
-        <div id="filterThrough" class="relative"></div>
+        <label class="text-[10px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Length</label>
+        <div id="filterLength" class="relative"></div>
       </div>
+
+      <div class="flex flex-col">
+        <label class="text-[10px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Material Availability</label>
+        <div id="filterAvail" class="relative"></div>
+      </div>
+
       <div class="flex flex-col">
         <label class="text-[10px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Status</label>
         <div id="filterStatus" class="relative"></div>
       </div>
-      
-      <div class="flex flex-col justify-end pb-1.5">
-        <label class="flex items-center gap-2 cursor-pointer">
-          <input type="checkbox" id="filterCompare" class="w-4 h-4 text-blue-900 rounded border-slate-300 focus:ring-blue-800" />
-          <span class="text-xs font-semibold text-slate-700">Compare Prev Period</span>
-        </label>
+
+      <div class="flex flex-col justify-end pb-1">
+        <button id="compareToggleBtn" type="button" class="w-full inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-900 text-xs font-bold transition">
+          <input type="checkbox" id="filterCompare" class="w-3.5 h-3.5 text-amber-700 rounded border-amber-400 focus:ring-amber-600 pointer-events-none" />
+          <span>Compare Period</span>
+        </button>
       </div>
     </div>
 
-    <!-- COMPARISON DATE RANGE PANEL (SHOWN WHEN COMPARE IS CHECKED) -->
-    <div id="compareDatePanel" class="hidden flex-wrap items-end gap-3 pt-2.5 border-t border-amber-200 bg-amber-50/70 rounded-xl px-3 py-2.5 no-print">
-      <div class="text-xs font-bold text-amber-900 flex items-center gap-1.5 pb-1.5">
-        <span>Comparison Period Range:</span>
+    <!-- COMPARISON FROM DATE / TO DATE PANEL -->
+    <div id="compareDatePanel" class="hidden flex-wrap items-end gap-3 pt-2.5 border-t border-amber-200 bg-amber-50/80 rounded-xl px-3 py-2.5 no-print">
+      <div class="text-xs font-bold text-amber-950 flex items-center gap-1.5 pb-1.5">
+        <span>Comparison Period:</span>
       </div>
       <div class="flex flex-col">
-        <label class="text-[10px] font-semibold uppercase tracking-wider text-amber-800 mb-1">Compare Start Date</label>
+        <label class="text-[10px] font-semibold uppercase tracking-wider text-amber-800 mb-1">Compare From Date</label>
         <div class="relative flex items-center">
-          <input id="compareDateFromText" type="text" placeholder="DD/MM/YYYY" maxlength="10" class="w-32 rounded-lg border border-amber-300 bg-white pl-2 pr-7 py-1 text-xs sm:text-sm text-slate-800 tabular-nums focus:outline-none focus:ring-2 focus:ring-amber-600" />
+          <input id="compareDateFromText" type="text" placeholder="MM/DD/YYYY" maxlength="10" class="w-32 rounded-lg border border-amber-300 bg-white pl-2 pr-7 py-1 text-xs sm:text-sm text-slate-800 tabular-nums focus:outline-none focus:ring-2 focus:ring-amber-600" />
           <input id="compareDateFrom" type="date" tabindex="-1" class="sr-only" />
-          <button type="button" data-picker-for="compareDateFrom" title="Pick Compare Start Date" class="date-picker-trigger absolute right-1.5 text-amber-700 hover:text-amber-900 p-0.5">
+          <button type="button" data-picker-for="compareDateFrom" title="Pick Compare From Date" class="date-picker-trigger absolute right-1.5 text-amber-700 hover:text-amber-900 p-0.5">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
           </button>
         </div>
       </div>
       <div class="flex flex-col">
-        <label class="text-[10px] font-semibold uppercase tracking-wider text-amber-800 mb-1">Compare End Date</label>
+        <label class="text-[10px] font-semibold uppercase tracking-wider text-amber-800 mb-1">Compare To Date</label>
         <div class="relative flex items-center">
-          <input id="compareDateToText" type="text" placeholder="DD/MM/YYYY" maxlength="10" class="w-32 rounded-lg border border-amber-300 bg-white pl-2 pr-7 py-1 text-xs sm:text-sm text-slate-800 tabular-nums focus:outline-none focus:ring-2 focus:ring-amber-600" />
+          <input id="compareDateToText" type="text" placeholder="MM/DD/YYYY" maxlength="10" class="w-32 rounded-lg border border-amber-300 bg-white pl-2 pr-7 py-1 text-xs sm:text-sm text-slate-800 tabular-nums focus:outline-none focus:ring-2 focus:ring-amber-600" />
           <input id="compareDateTo" type="date" tabindex="-1" class="sr-only" />
-          <button type="button" data-picker-for="compareDateTo" title="Pick Compare End Date" class="date-picker-trigger absolute right-1.5 text-amber-700 hover:text-amber-900 p-0.5">
+          <button type="button" data-picker-for="compareDateTo" title="Pick Compare To Date" class="date-picker-trigger absolute right-1.5 text-amber-700 hover:text-amber-900 p-0.5">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
           </button>
         </div>
       </div>
-      <div id="comparePeriodSummary" class="text-xs text-amber-900 pb-1.5 font-medium"></div>
+      <div id="comparePeriodSummary" class="text-xs text-amber-950 pb-1.5 font-medium"></div>
     </div>
   </div>
 </header>
 
 <main class="flex-1 max-w-[1800px] w-full mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6 space-y-6">
 
-  <!-- KPIs -->
-  <section class="kpi-strip grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-5 gap-3">
+  <!-- KPI STRIP -->
+  <section class="kpi-strip grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-7 gap-3">
     <div class="bg-white rounded-xl border border-slate-200 p-3 shadow-2xs">
-      <div class="text-[10px] font-semibold uppercase text-slate-500">Total Customers</div>
-      <div id="kpiCustomers" class="mt-1 text-xl font-bold text-blue-900 tabular-nums">-</div>
+      <div class="text-[10px] font-semibold uppercase text-slate-500">Unique Customers</div>
+      <div id="kpiUniqueCustomers" class="mt-1 text-xl font-bold text-blue-900 tabular-nums">-</div>
     </div>
     <div class="bg-white rounded-xl border border-slate-200 p-3 shadow-2xs">
-      <div class="text-[10px] font-semibold uppercase text-slate-500">Total Orders</div>
-      <div id="kpiOrders" class="mt-1 text-xl font-bold text-slate-900 tabular-nums">-</div>
+      <div class="text-[10px] font-semibold uppercase text-slate-500">Sum of Qty</div>
+      <div id="kpiSumQty" class="mt-1 text-xl font-bold text-slate-900 tabular-nums">-</div>
     </div>
     <div class="bg-white rounded-xl border border-slate-200 p-3 shadow-2xs">
-      <div class="text-[10px] font-semibold uppercase text-slate-500">Line Items</div>
-      <div id="kpiLineItems" class="mt-1 text-xl font-bold text-slate-900 tabular-nums">-</div>
+      <div class="text-[10px] font-semibold uppercase text-slate-500">Sum of Rate</div>
+      <div id="kpiSumRate" class="mt-1 text-xl font-bold text-indigo-900 tabular-nums">-</div>
     </div>
-    <div class="bg-white rounded-xl border border-slate-200 p-3 shadow-2xs">
-      <div class="text-[10px] font-semibold uppercase text-slate-500">Total Qty</div>
-      <div id="kpiTotalQty" class="mt-1 text-xl font-bold text-slate-900 tabular-nums">-</div>
-    </div>
-    <div class="bg-white rounded-xl border border-slate-200 p-3 shadow-2xs">
-      <div class="text-[10px] font-semibold uppercase text-slate-500">Avg Reply Time</div>
-      <div id="kpiAvgReply" class="mt-1 text-xl font-bold text-amber-600 tabular-nums">-</div>
-    </div>
-    
     <div class="bg-emerald-50 rounded-xl border border-emerald-200 p-3 shadow-2xs">
       <div class="text-[10px] font-semibold uppercase text-emerald-700">Confirmed Qty</div>
-      <div id="kpiConfQty" class="mt-1 text-xl font-bold text-emerald-700 tabular-nums">-</div>
+      <div id="kpiConfirmedQty" class="mt-1 text-xl font-bold text-emerald-700 tabular-nums">-</div>
     </div>
     <div class="bg-amber-50 rounded-xl border border-amber-200 p-3 shadow-2xs">
       <div class="text-[10px] font-semibold uppercase text-amber-700">Open Qty</div>
@@ -240,82 +244,161 @@ body { font-family:'Inter',sans-serif; background:#f8fafc; color:#0f172a; }
       <div class="text-[10px] font-semibold uppercase text-rose-700">Closed Qty</div>
       <div id="kpiClosedQty" class="mt-1 text-xl font-bold text-rose-700 tabular-nums">-</div>
     </div>
-    <div class="bg-white rounded-xl border border-slate-200 p-3 shadow-2xs">
-      <div class="text-[10px] font-semibold uppercase text-slate-500">Conversion % (Qty)</div>
-      <div id="kpiConv" class="mt-1 text-xl font-bold text-blue-800 tabular-nums">-</div>
-    </div>
-    <div class="bg-white rounded-xl border border-slate-200 p-3 shadow-2xs">
-      <div class="text-[10px] font-semibold uppercase text-slate-500">Inactive &gt;30d</div>
-      <div id="kpiDormant" class="mt-1 text-xl font-bold text-rose-600 tabular-nums">-</div>
+    <div class="bg-blue-50/60 rounded-xl border border-blue-200 p-3 shadow-2xs col-span-2 sm:col-span-1">
+      <div class="text-[10px] font-semibold uppercase text-blue-800">Conversion % (Qty)</div>
+      <div id="kpiConvPct" class="mt-1 text-xl font-bold text-blue-900 tabular-nums">-</div>
     </div>
   </section>
 
-  <!-- CHARTS GRID -->
+  <!-- CHARTS GRID (11 CHARTS) -->
   <section class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
     <div class="card-section bg-white rounded-xl border border-slate-200 p-4 shadow-2xs flex flex-col">
-      <div class="flex items-center justify-between gap-2 mb-2"><h2 class="text-sm font-bold text-slate-900">Sales Exec: Ordered Qty by Status</h2><span id="varBadge_exec" class="text-[11px] font-semibold"></span></div>
+      <div class="flex items-center justify-between gap-2 mb-2"><h2 class="text-sm font-bold text-slate-900">Top Customers Wise Qty by Status</h2><span id="varBadge_cust" class="text-[11px] font-semibold"></span></div>
+      <div class="relative h-64 w-full"><canvas id="chartTopCustStatus"></canvas></div>
+    </div>
+
+    <div class="card-section bg-white rounded-xl border border-slate-200 p-4 shadow-2xs flex flex-col">
+      <div class="flex items-center justify-between gap-2 mb-2"><h2 class="text-sm font-bold text-slate-900">Sales Executive Wise Qty by Status</h2><span id="varBadge_exec" class="text-[11px] font-semibold"></span></div>
       <div class="relative h-64 w-full"><canvas id="chartExecStatus"></canvas></div>
     </div>
+
     <div class="card-section bg-white rounded-xl border border-slate-200 p-4 shadow-2xs flex flex-col">
-      <div class="flex items-center justify-between gap-2 mb-2"><h2 class="text-sm font-bold text-slate-900">Status by Percentage</h2><span id="varBadge_statusPct" class="text-[11px] font-semibold"></span></div>
+      <div class="flex items-center justify-between gap-2 mb-2"><h2 class="text-sm font-bold text-slate-900">Status by Percentage (Qty)</h2><span id="varBadge_statusPct" class="text-[11px] font-semibold"></span></div>
       <div class="relative h-64 w-full"><canvas id="chartStatusPct"></canvas></div>
     </div>
+
     <div class="card-section bg-white rounded-xl border border-slate-200 p-4 shadow-2xs flex flex-col">
-      <div class="flex items-center justify-between gap-2 mb-2"><h2 class="text-sm font-bold text-slate-900">Category Qty by Status</h2><span id="varBadge_catStatus" class="text-[11px] font-semibold"></span></div>
-      <div class="relative h-64 w-full"><canvas id="chartCategoryStatus"></canvas></div>
-    </div>
-    <div class="card-section bg-white rounded-xl border border-slate-200 p-4 shadow-2xs flex flex-col">
-      <div class="flex items-center justify-between gap-2 mb-2"><h2 class="text-sm font-bold text-slate-900">Customers by Material Availability</h2><span id="varBadge_avail" class="text-[11px] font-semibold"></span></div>
+      <div class="flex items-center justify-between gap-2 mb-2"><h2 class="text-sm font-bold text-slate-900">Material Availability by Percentage</h2><span id="varBadge_avail" class="text-[11px] font-semibold"></span></div>
       <div class="relative h-64 w-full"><canvas id="chartAvailability"></canvas></div>
     </div>
+
     <div class="card-section bg-white rounded-xl border border-slate-200 p-4 shadow-2xs flex flex-col">
-      <div class="flex items-center justify-between gap-2 mb-2"><h2 class="text-sm font-bold text-slate-900">Item Name (Thickness) Qty</h2><span id="varBadge_item" class="text-[11px] font-semibold"></span></div>
-      <div class="relative h-64 w-full"><canvas id="chartItemName"></canvas></div>
+      <div class="flex items-center justify-between gap-2 mb-2"><h2 class="text-sm font-bold text-slate-900">Category Wise Qty by Status</h2><span id="varBadge_catStatus" class="text-[11px] font-semibold"></span></div>
+      <div class="relative h-64 w-full"><canvas id="chartCategoryStatus"></canvas></div>
     </div>
+
     <div class="card-section bg-white rounded-xl border border-slate-200 p-4 shadow-2xs flex flex-col">
-      <div class="flex items-center justify-between gap-2 mb-2"><h2 class="text-sm font-bold text-slate-900">Size Wise Qty</h2><span id="varBadge_size" class="text-[11px] font-semibold"></span></div>
-      <div class="relative h-64 w-full"><canvas id="chartSize"></canvas></div>
+      <div class="flex items-center justify-between gap-2 mb-2"><h2 class="text-sm font-bold text-slate-900">Grade Wise Qty by Status</h2><span id="varBadge_gradeStatus" class="text-[11px] font-semibold"></span></div>
+      <div class="relative h-64 w-full"><canvas id="chartGradeStatus"></canvas></div>
     </div>
+
     <div class="card-section bg-white rounded-xl border border-slate-200 p-4 shadow-2xs flex flex-col">
-      <div class="flex items-center justify-between gap-2 mb-2"><h2 class="text-sm font-bold text-slate-900">Top Customers by Qty</h2><span id="varBadge_cust" class="text-[11px] font-semibold"></span></div>
-      <div class="relative h-64 w-full"><canvas id="chartCustomer"></canvas></div>
+      <div class="flex items-center justify-between gap-2 mb-2"><h2 class="text-sm font-bold text-slate-900">Thickness Wise Qty by Status</h2><span id="varBadge_thickStatus" class="text-[11px] font-semibold"></span></div>
+      <div class="relative h-64 w-full"><canvas id="chartThicknessStatus"></canvas></div>
     </div>
+
     <div class="card-section bg-white rounded-xl border border-slate-200 p-4 shadow-2xs flex flex-col">
-      <div class="flex items-center justify-between gap-2 mb-2"><h2 class="text-sm font-bold text-slate-900">Date of Month (Daily Qty)</h2><span id="varBadge_day" class="text-[11px] font-semibold"></span></div>
+      <div class="flex items-center justify-between gap-2 mb-2"><h2 class="text-sm font-bold text-slate-900">Width Wise Qty by Status</h2><span id="varBadge_widthStatus" class="text-[11px] font-semibold"></span></div>
+      <div class="relative h-64 w-full"><canvas id="chartWidthStatus"></canvas></div>
+    </div>
+
+    <div class="card-section bg-white rounded-xl border border-slate-200 p-4 shadow-2xs flex flex-col">
+      <div class="flex items-center justify-between gap-2 mb-2"><h2 class="text-sm font-bold text-slate-900">Length Wise Qty by Status</h2><span id="varBadge_lengthStatus" class="text-[11px] font-semibold"></span></div>
+      <div class="relative h-64 w-full"><canvas id="chartLengthStatus"></canvas></div>
+    </div>
+
+    <div class="card-section bg-white rounded-xl border border-slate-200 p-4 shadow-2xs flex flex-col">
+      <div class="flex items-center justify-between gap-2 mb-2"><h2 class="text-sm font-bold text-slate-900">Date of Month on Basis of Qty</h2><span id="varBadge_day" class="text-[11px] font-semibold"></span></div>
       <div class="relative h-64 w-full"><canvas id="chartDayOfMonth"></canvas></div>
     </div>
-    <div class="card-section bg-white rounded-xl border border-slate-200 p-4 shadow-2xs flex flex-col">
-      <div class="flex items-center justify-between gap-2 mb-2"><h2 class="text-sm font-bold text-slate-900">Closed Root Causes</h2><span id="varBadge_reason" class="text-[11px] font-semibold"></span></div>
-      <div class="relative h-64 w-full"><canvas id="chartClosedCause"></canvas></div>
-    </div>
-    <div class="card-section bg-white rounded-xl border border-slate-200 p-4 shadow-2xs flex flex-col">
-      <div class="flex items-center justify-between gap-2 mb-2"><h2 class="text-sm font-bold text-slate-900">Medium (Through) Comparison</h2><span id="varBadge_med" class="text-[11px] font-semibold"></span></div>
-      <div class="relative h-64 w-full"><canvas id="chartMedium"></canvas></div>
+
+    <div class="card-section bg-white rounded-xl border border-slate-200 p-4 shadow-2xs flex flex-col md:col-span-2 xl:col-span-2">
+      <div class="flex items-center justify-between gap-2 mb-2"><h2 class="text-sm font-bold text-slate-900">Root Cause for Remarks</h2><span id="varBadge_reason" class="text-[11px] font-semibold"></span></div>
+      <div class="relative h-64 w-full"><canvas id="chartRemarksCause"></canvas></div>
     </div>
   </section>
 
-  <!-- TABLES -->
-  
-  <!-- N-Way Builder -->
+  <!-- CUSTOMER RETENTION & RISK WATCHLISTS (LOST >90d, INACTIVE 30-90d, MATERIAL NOT AVAILABLE / RATE ISSUE) -->
+  <section class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+    <!-- Lost Customers (> 90 days) -->
+    <div class="card-section bg-white rounded-xl border border-rose-200 p-4 shadow-2xs flex flex-col space-y-3">
+      <div class="flex items-start justify-between gap-2 border-b border-rose-100 pb-2.5">
+        <div>
+          <h2 class="text-sm font-bold text-rose-900">Lost Customers (&gt; 90 Days)</h2>
+          <p class="text-[11px] text-slate-500">Enquiry received, but no confirmed item in last 90 days.</p>
+        </div>
+        <button id="downloadLostCsvBtn" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-rose-700 hover:bg-rose-800 text-white shrink-0 no-print">CSV</button>
+      </div>
+      <div class="table-scroll overflow-x-auto max-h-64">
+        <table class="min-w-full text-left text-xs">
+          <thead id="lostCustThead" class="bg-rose-50/80 text-rose-950 font-semibold uppercase tracking-wider sticky top-0 z-10">
+            <tr>
+              <th class="py-2 px-2.5 cursor-pointer select-none hover:bg-rose-100" data-sort="name">Customer Name <span class="sort-ind">⇅</span></th>
+              <th class="py-2 px-2.5 text-right cursor-pointer select-none hover:bg-rose-100" data-sort="days">Days <span class="sort-ind">▼</span></th>
+              <th class="py-2 px-2.5 text-right cursor-pointer select-none hover:bg-rose-100" data-sort="qty">Qty <span class="sort-ind">⇅</span></th>
+            </tr>
+          </thead>
+          <tbody id="lostCustTbody" class="divide-y divide-slate-100 text-slate-700 tabular-nums"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Inactive Customers (30 to 90 days) -->
+    <div class="card-section bg-white rounded-xl border border-amber-200 p-4 shadow-2xs flex flex-col space-y-3">
+      <div class="flex items-start justify-between gap-2 border-b border-amber-100 pb-2.5">
+        <div>
+          <h2 class="text-sm font-bold text-amber-950">Inactive Customers (30–90 Days)</h2>
+          <p class="text-[11px] text-slate-500">Enquiry received, but no confirmed item between 30 and 90 days.</p>
+        </div>
+        <button id="downloadInactiveCsvBtn" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-amber-700 hover:bg-amber-800 text-white shrink-0 no-print">CSV</button>
+      </div>
+      <div class="table-scroll overflow-x-auto max-h-64">
+        <table class="min-w-full text-left text-xs">
+          <thead id="inactiveCustThead" class="bg-amber-50/80 text-amber-950 font-semibold uppercase tracking-wider sticky top-0 z-10">
+            <tr>
+              <th class="py-2 px-2.5 cursor-pointer select-none hover:bg-amber-100" data-sort="name">Customer Name <span class="sort-ind">⇅</span></th>
+              <th class="py-2 px-2.5 text-right cursor-pointer select-none hover:bg-amber-100" data-sort="days">Days <span class="sort-ind">▼</span></th>
+              <th class="py-2 px-2.5 text-right cursor-pointer select-none hover:bg-amber-100" data-sort="qty">Qty <span class="sort-ind">⇅</span></th>
+            </tr>
+          </thead>
+          <tbody id="inactiveCustTbody" class="divide-y divide-slate-100 text-slate-700 tabular-nums"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Unconfirmed: Material Not Available / Rate Issue -->
+    <div class="card-section bg-white rounded-xl border border-slate-300 p-4 shadow-2xs flex flex-col space-y-3">
+      <div class="flex items-start justify-between gap-2 border-b border-slate-100 pb-2.5">
+        <div>
+          <h2 class="text-sm font-bold text-slate-900">Unconfirmed: Availability / Rate Issue</h2>
+          <p class="text-[11px] text-slate-500">No confirmed item due to material unavailability or rate issue in remarks.</p>
+        </div>
+        <button id="downloadReasonCustCsvBtn" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-800 hover:bg-slate-900 text-white shrink-0 no-print">CSV</button>
+      </div>
+      <div class="table-scroll overflow-x-auto max-h-64">
+        <table class="min-w-full text-left text-xs">
+          <thead id="reasonCustThead" class="bg-slate-100 text-slate-800 font-semibold uppercase tracking-wider sticky top-0 z-10">
+            <tr>
+              <th class="py-2 px-2.5 cursor-pointer select-none hover:bg-slate-200" data-sort="name">Customer Name <span class="sort-ind">⇅</span></th>
+              <th class="py-2 px-2.5 cursor-pointer select-none hover:bg-slate-200" data-sort="reason">Reason <span class="sort-ind">⇅</span></th>
+              <th class="py-2 px-2.5 text-right cursor-pointer select-none hover:bg-slate-200" data-sort="qty">Qty <span class="sort-ind">▼</span></th>
+            </tr>
+          </thead>
+          <tbody id="reasonCustTbody" class="divide-y divide-slate-100 text-slate-700 tabular-nums"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- N-WAY BUILDER WITH ADJUSTABLE 7 HEADERS (CustomerName, SalesExecutive, Category, Grade, Width, Length, Qty, ConfirmedQty, AvgRate, Conversion %) -->
   <section class="card-section bg-white rounded-xl border border-slate-200 p-4 shadow-2xs space-y-4">
     <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 border-b border-slate-100 pb-3">
       <div>
-        <h2 class="text-base font-bold text-slate-900">N-Way Comparison Builder (Qty Tonnage Basis)</h2>
-        <p class="text-xs text-slate-500">Combine dimensions to analyze tonnage performance, weighted rate, and Qty conversion %. Click headers to sort Asc/Desc.</p>
+        <h2 class="text-base font-bold text-slate-900">N-Way Builder (Qty Basis)</h2>
+        <p class="text-xs text-slate-500">Adjust up to 7 grouping dimensions. Click any column header to sort Asc/Desc.</p>
       </div>
-      <div class="flex flex-wrap items-center gap-2">
-        <select id="nwayDim1" class="rounded-lg border border-blue-300 bg-blue-50/30 px-2 py-1.5 text-xs font-semibold text-slate-900"></select>
+      <div class="flex flex-wrap items-center gap-1.5">
+        <select id="nwayDim1" class="rounded-lg border border-blue-300 bg-blue-50/40 px-2 py-1.5 text-xs font-semibold text-slate-900"></select>
         <select id="nwayDim2" class="rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-xs text-slate-800"></select>
         <select id="nwayDim3" class="rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-xs text-slate-800"></select>
         <select id="nwayDim4" class="rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-xs text-slate-800"></select>
         <select id="nwayDim5" class="rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-xs text-slate-800"></select>
-        <select id="nwaySizeFilter" class="rounded-lg border border-amber-300 bg-amber-50/50 px-2 py-1.5 text-xs font-semibold text-slate-900" title="Filter N-Way rows by Size">
-          <option value="ALL">Size: All</option>
-        </select>
-        <button id="downloadNWayCsvBtn" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-700 hover:bg-emerald-800 text-white">CSV</button>
+        <select id="nwayDim6" class="rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-xs text-slate-800"></select>
+        <select id="nwayDim7" class="rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-xs text-slate-800"></select>
+        <button id="downloadNWayCsvBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-700 hover:bg-emerald-800 text-white no-print">CSV</button>
       </div>
     </div>
-    <div class="table-scroll overflow-x-auto max-h-[420px]">
+    <div class="table-scroll overflow-x-auto max-h-[440px]">
       <table class="min-w-full divide-y divide-slate-200 text-left text-xs">
         <thead id="nwayThead" class="bg-slate-900 text-white font-semibold uppercase tracking-wider sticky top-0 z-10"></thead>
         <tbody id="nwayTbody" class="divide-y divide-slate-100 text-slate-700 tabular-nums"></tbody>
@@ -324,40 +407,40 @@ body { font-family:'Inter',sans-serif; background:#f8fafc; color:#0f172a; }
     <div id="nwayPagination" class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 text-xs text-slate-600 no-print"></div>
   </section>
 
-  <!-- Customer Intelligence -->
+  <!-- CUSTOMER INTELLIGENCE WITH INLINE LINE-ITEM EXPANSION -->
   <section class="card-section bg-white rounded-xl border border-slate-200 p-4 shadow-2xs space-y-4">
     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3">
       <div>
-        <h2 class="text-base font-bold text-slate-900">Customer Intelligence (Qty Tonnage Basis)</h2>
-        <p class="text-xs text-slate-500">Confirmed, Open, and Closed values and % shares calculated by Qty (MT). Click any row for line-item breakdown. Ref Date: <span id="refDateSpan" class="font-bold text-slate-800"></span></p>
+        <h2 class="text-base font-bold text-slate-900">Customer Intelligence</h2>
+        <p class="text-xs text-slate-500">Click any customer row to expand inline materials &amp; enquiry details. Ref Date: <span id="refDateSpan" class="font-bold text-slate-800"></span></p>
       </div>
-      <div class="flex flex-wrap items-center gap-3">
+      <div class="flex flex-wrap items-center gap-2 no-print">
         <select id="ciStatusFilter" class="rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-800">
-            <option value="ALL">All Statuses</option>
-            <option value="CONFIRMED">Confirmed</option>
-            <option value="OPEN">Open</option>
-            <option value="CLOSED">Closed</option>
+          <option value="ALL">All Statuses</option>
+          <option value="CONFIRMED">Confirmed</option>
+          <option value="OPEN">Open</option>
+          <option value="CLOSED">Closed</option>
         </select>
-        <label class="flex items-center gap-2 cursor-pointer bg-slate-50 px-3 py-1.5 rounded-lg border border-slate-200">
-          <input type="checkbox" id="filterInactive30" class="w-4 h-4 text-rose-600 rounded border-slate-300 focus:ring-rose-600" />
-          <span class="text-xs font-semibold text-slate-700">Inactive &gt; 30 Days</span>
+        <label class="flex items-center gap-1.5 cursor-pointer bg-slate-50 px-2.5 py-1.5 rounded-lg border border-slate-200">
+          <input type="checkbox" id="filterInactive30" class="w-3.5 h-3.5 text-rose-600 rounded border-slate-300 focus:ring-rose-600" />
+          <span class="text-xs font-semibold text-slate-700">Inactive &gt; 30d</span>
         </label>
-        <button id="downloadCiCsvBtn" type="button" title="Download all filtered Customer Intelligence rows (unpaginated)" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-700 hover:bg-emerald-800 text-white no-print">CSV</button>
+        <button id="downloadCiCsvBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-700 hover:bg-emerald-800 text-white">CSV</button>
       </div>
     </div>
-    <div class="table-scroll overflow-x-auto max-h-[500px]">
+    <div class="table-scroll overflow-x-auto max-h-[520px]">
       <table class="min-w-full text-left text-xs">
         <thead id="customerIntelThead" class="bg-slate-50 text-slate-600 font-semibold uppercase tracking-wider sticky top-0 z-10">
           <tr>
             <th class="py-3 px-3 cursor-pointer select-none hover:bg-slate-100" data-sort="name">Customer Name <span class="sort-ind">⇅</span></th>
-            <th class="py-3 px-3 text-right cursor-pointer select-none hover:bg-slate-100" data-sort="orderCount">Orders <span class="sort-ind">⇅</span></th>
-            <th class="py-3 px-3 text-right text-emerald-700 cursor-pointer select-none hover:bg-slate-100" data-sort="confQty">Conf (MT) <span class="sort-ind">⇅</span></th>
-            <th class="py-3 px-3 text-right text-amber-700 cursor-pointer select-none hover:bg-slate-100" data-sort="openQty">Open (MT) <span class="sort-ind">⇅</span></th>
-            <th class="py-3 px-3 text-right text-rose-700 cursor-pointer select-none hover:bg-slate-100" data-sort="closedQty">Closed (MT) <span class="sort-ind">⇅</span></th>
-            <th class="py-3 px-3 text-right cursor-pointer select-none hover:bg-slate-100" data-sort="qty">QTY (MT) <span class="sort-ind">▼</span></th>
-            <th class="py-3 px-3 cursor-pointer select-none hover:bg-slate-100" data-sort="topSpec">Top Spec (Cat-Grade-Item-Size) <span class="sort-ind">⇅</span></th>
-            <th class="py-3 px-3 cursor-pointer select-none hover:bg-slate-100" data-sort="last">Last Date <span class="sort-ind">⇅</span></th>
-            <th class="py-3 px-3 text-right cursor-pointer select-none hover:bg-slate-100" data-sort="days">Days <span class="sort-ind">⇅</span></th>
+            <th class="py-3 px-3 text-right cursor-pointer select-none hover:bg-slate-100" data-sort="qty">Total Qty <span class="sort-ind">▼</span></th>
+            <th class="py-3 px-3 text-right text-emerald-700 cursor-pointer select-none hover:bg-slate-100" data-sort="confQty">Confirmed Qty <span class="sort-ind">⇅</span></th>
+            <th class="py-3 px-3 text-right text-amber-700 cursor-pointer select-none hover:bg-slate-100" data-sort="openQty">Open Qty <span class="sort-ind">⇅</span></th>
+            <th class="py-3 px-3 text-right text-rose-700 cursor-pointer select-none hover:bg-slate-100" data-sort="closedQty">Closed Qty <span class="sort-ind">⇅</span></th>
+            <th class="py-3 px-3 cursor-pointer select-none hover:bg-slate-100" data-sort="topSpec">Top Spec (By Qty) <span class="sort-ind">⇅</span></th>
+            <th class="py-3 px-3 cursor-pointer select-none hover:bg-slate-100" data-sort="lastConf">Last Confirmed Date <span class="sort-ind">⇅</span></th>
+            <th class="py-3 px-3 text-right cursor-pointer select-none hover:bg-slate-100" data-sort="days">Days Inactive <span class="sort-ind">⇅</span></th>
+            <th class="py-3 px-3 cursor-pointer select-none hover:bg-slate-100" data-sort="lastEnq">Last Enquiry Date <span class="sort-ind">⇅</span></th>
           </tr>
         </thead>
         <tbody id="customerIntelTbody" class="divide-y divide-slate-100 text-slate-700 tabular-nums"></tbody>
@@ -366,25 +449,25 @@ body { font-family:'Inter',sans-serif; background:#f8fafc; color:#0f172a; }
     <div id="ciPagination" class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 text-xs text-slate-600 no-print"></div>
   </section>
 
-  <!-- Sales Exec Performance -->
+  <!-- SALES EXECUTIVE PERFORMANCE & SAME MATERIAL RATE COMPARISON -->
   <section class="card-section bg-white rounded-xl border border-slate-200 p-4 shadow-2xs space-y-4">
-    <div>
-      <h2 class="text-base font-bold text-slate-900">Sales Executive Performance (Qty Tonnage Basis)</h2>
-      <p class="text-xs text-slate-500">Confirmed/Open/Closed tonnage, Qty conversion %, top spec by tonnage, and Qty-weighted rate comparison. Click headers to sort Asc/Desc.</p>
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
+      <div>
+        <h2 class="text-base font-bold text-slate-900">Sales Executive Performance</h2>
+        <p class="text-xs text-slate-500">Executive overall Qty, Confirmed, Open, Closed, Conversion %, and Top Specification handled based on Qty. Click headers to sort Asc/Desc.</p>
+      </div>
+      <button id="downloadExecPerfCsvBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-700 hover:bg-emerald-800 text-white self-start sm:self-auto no-print">CSV</button>
     </div>
     <div class="table-scroll overflow-x-auto max-h-[420px]">
       <table class="min-w-full text-left text-xs">
         <thead id="execPerfThead" class="bg-slate-50 text-slate-600 font-semibold uppercase tracking-wider sticky top-0 z-10">
           <tr>
             <th class="py-3 px-3 cursor-pointer select-none hover:bg-slate-100" data-sort="name">Executive <span class="sort-ind">⇅</span></th>
-            <th class="py-3 px-3 text-right cursor-pointer select-none hover:bg-slate-100" data-sort="lines">Enquiries <span class="sort-ind">⇅</span></th>
-            <th class="py-3 px-3 text-right cursor-pointer select-none hover:bg-slate-100" data-sort="orderCount">Orders <span class="sort-ind">⇅</span></th>
-            <th class="py-3 px-3 text-right text-emerald-700 cursor-pointer select-none hover:bg-slate-100" data-sort="confQty">Conf (MT) <span class="sort-ind">⇅</span></th>
-            <th class="py-3 px-3 text-right text-amber-700 cursor-pointer select-none hover:bg-slate-100" data-sort="openQty">Open (MT) <span class="sort-ind">⇅</span></th>
-            <th class="py-3 px-3 text-right text-rose-700 cursor-pointer select-none hover:bg-slate-100" data-sort="closedQty">Closed (MT) <span class="sort-ind">⇅</span></th>
-            <th class="py-3 px-3 text-right cursor-pointer select-none hover:bg-slate-100" data-sort="conv">Conv % (Qty) <span class="sort-ind">⇅</span></th>
-            <th class="py-3 px-3 text-right cursor-pointer select-none hover:bg-slate-100" data-sort="qty">QTY (MT) <span class="sort-ind">▼</span></th>
-            <th class="py-3 px-3 text-right cursor-pointer select-none hover:bg-slate-100" data-sort="replyMean">Reply Time (Mean±Std) <span class="sort-ind">⇅</span></th>
+            <th class="py-3 px-3 text-right cursor-pointer select-none hover:bg-slate-100" data-sort="qty">Overall Qty <span class="sort-ind">▼</span></th>
+            <th class="py-3 px-3 text-right text-emerald-700 cursor-pointer select-none hover:bg-slate-100" data-sort="confQty">Confirmed <span class="sort-ind">⇅</span></th>
+            <th class="py-3 px-3 text-right text-amber-700 cursor-pointer select-none hover:bg-slate-100" data-sort="openQty">Open <span class="sort-ind">⇅</span></th>
+            <th class="py-3 px-3 text-right text-rose-700 cursor-pointer select-none hover:bg-slate-100" data-sort="closedQty">Closed <span class="sort-ind">⇅</span></th>
+            <th class="py-3 px-3 text-right cursor-pointer select-none hover:bg-slate-100" data-sort="conv">Conversion % <span class="sort-ind">⇅</span></th>
             <th class="py-3 px-3 cursor-pointer select-none hover:bg-slate-100" data-sort="topSpec">Top Spec Handled (By Qty) <span class="sort-ind">⇅</span></th>
           </tr>
         </thead>
@@ -392,9 +475,13 @@ body { font-family:'Inter',sans-serif; background:#f8fafc; color:#0f172a; }
       </table>
     </div>
     <div id="execPerfPagination" class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 text-xs text-slate-600 no-print"></div>
-    <div class="pt-3 border-t border-slate-100">
-      <h3 class="text-sm font-bold text-slate-900 mb-2">Same Material Rate Comparison (Qty-Weighted Avg ₹/MT)</h3>
-      <div class="table-scroll overflow-x-auto max-h-[320px]">
+
+    <div class="pt-3 border-t border-slate-100 space-y-2.5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <h3 class="text-sm font-bold text-slate-900">Same Material Rate Comparison (Average Rate)</h3>
+        <button id="downloadExecRateCsvBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-700 hover:bg-emerald-800 text-white self-start sm:self-auto no-print">CSV</button>
+      </div>
+      <div class="table-scroll overflow-x-auto max-h-[340px]">
         <table class="min-w-full text-left text-xs">
           <thead id="execRateThead" class="bg-slate-800 text-white font-semibold uppercase tracking-wider sticky top-0 z-10"></thead>
           <tbody id="execRateTbody" class="divide-y divide-slate-100 text-slate-700 tabular-nums"></tbody>
@@ -404,11 +491,44 @@ body { font-family:'Inter',sans-serif; background:#f8fafc; color:#0f172a; }
     </div>
   </section>
 
+  <!-- DETAILED ENQUIRY LINE ITEMS TABLE (Date, CustomerName, SalesExecutive, Category, Grade, Thickness, Width, Length, Rate, Remarks, Qty, Status) -->
+  <section class="card-section bg-white rounded-xl border border-slate-200 p-4 shadow-2xs space-y-4">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-3">
+      <div>
+        <h2 class="text-base font-bold text-slate-900">Enquiry Line Items Log</h2>
+        <p class="text-xs text-slate-500">Bifurcated Sheet dimensions (Width &times; Length) and Coil width. Click any column header to sort Asc/Desc.</p>
+      </div>
+      <button id="downloadEnquiryCsvBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-700 hover:bg-emerald-800 text-white self-start sm:self-auto no-print">CSV</button>
+    </div>
+    <div class="table-scroll overflow-x-auto max-h-[480px]">
+      <table class="min-w-full text-left text-xs">
+        <thead id="enquiryLogThead" class="bg-slate-50 text-slate-700 font-semibold uppercase tracking-wider sticky top-0 z-10">
+          <tr>
+            <th class="py-3 px-2.5 cursor-pointer select-none hover:bg-slate-100" data-sort="date">Date <span class="sort-ind">⇅</span></th>
+            <th class="py-3 px-2.5 cursor-pointer select-none hover:bg-slate-100" data-sort="customer">CustomerName <span class="sort-ind">⇅</span></th>
+            <th class="py-3 px-2.5 cursor-pointer select-none hover:bg-slate-100" data-sort="salesExec">SalesExecutive <span class="sort-ind">⇅</span></th>
+            <th class="py-3 px-2.5 cursor-pointer select-none hover:bg-slate-100" data-sort="category">Category <span class="sort-ind">⇅</span></th>
+            <th class="py-3 px-2.5 cursor-pointer select-none hover:bg-slate-100" data-sort="grade">Grade <span class="sort-ind">⇅</span></th>
+            <th class="py-3 px-2.5 cursor-pointer select-none hover:bg-slate-100" data-sort="thickness">Thickness <span class="sort-ind">⇅</span></th>
+            <th class="py-3 px-2.5 cursor-pointer select-none hover:bg-slate-100" data-sort="width">Width <span class="sort-ind">⇅</span></th>
+            <th class="py-3 px-2.5 cursor-pointer select-none hover:bg-slate-100" data-sort="length">Length <span class="sort-ind">⇅</span></th>
+            <th class="py-3 px-2.5 text-right cursor-pointer select-none hover:bg-slate-100" data-sort="rate">Rate <span class="sort-ind">⇅</span></th>
+            <th class="py-3 px-2.5 cursor-pointer select-none hover:bg-slate-100" data-sort="remarks">Remarks <span class="sort-ind">⇅</span></th>
+            <th class="py-3 px-2.5 text-right cursor-pointer select-none hover:bg-slate-100" data-sort="qty">Qty <span class="sort-ind">▼</span></th>
+            <th class="py-3 px-2.5 cursor-pointer select-none hover:bg-slate-100" data-sort="status">Status <span class="sort-ind">⇅</span></th>
+          </tr>
+        </thead>
+        <tbody id="enquiryLogTbody" class="divide-y divide-slate-100 text-slate-700 tabular-nums"></tbody>
+      </table>
+    </div>
+    <div id="enquiryLogPagination" class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 text-xs text-slate-600 no-print"></div>
+  </section>
+
 </main>
 
 <footer class="border-t border-slate-200 bg-white py-4 px-6 mt-8">
   <div class="max-w-[1800px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
-    <span>Ironmart Pvt Ltd • Executive Dashboard</span>
+    <span>Ironmart Pvt Ltd • EnquiryMaster Dashboard</span>
     <span id="footerStatsText">Connecting to Google Sheets...</span>
   </div>
 </footer>
@@ -418,6 +538,100 @@ body { font-family:'Inter',sans-serif; background:#f8fafc; color:#0f172a; }
 const GOOGLE_SHEET_ID = '164l9v3nGrUTrgC3R_pt2bcX2FgZb2tGvcODtE55Efkk';
 const GOOGLE_SHEET_TAB = 'EnquiryMaster';
 const GOOGLE_SHEET_CSV_URL = `https://docs.google.com/spreadsheets/d/${GOOGLE_SHEET_ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(GOOGLE_SHEET_TAB)}`;
+
+// =================== CATEGORY TYPE MAPPING ===================
+const CATEGORY_TYPE_RAW = {
+  "HR PLATE": "sheet",
+  "ISMC": "structure",
+  "ANGLE": "structure",
+  "PM PLATE": "sheet",
+  "HR SHEET": "sheet",
+  "HT PLATE": "sheet",
+  "HR PLATE ,  PM PALATE": "sheet",
+  "ISMB": "structure",
+  "NPB": "structure",
+  "WNB": "structure",
+  "HR COIL": "coil",
+  "UB": "structure",
+  "FLAT": "structure",
+  "HARD PLATE": "sheet",
+  "SCRAP": "",
+  "CHQ PLATE": "sheet",
+  "MM PLATE": "sheet",
+  "MS SHEET": "sheet",
+  "MS PLATE": "sheet",
+  "BQ PLATE": "sheet",
+  "GI PLATE": "sheet",
+  "TRISCRAL": "sheet",
+  "CHANNEL": "structure",
+  "WPB": "structure",
+  "TMT": "structure",
+  "CR SHEET": "sheet",
+  "MS ROUND": "structure",
+  "PIPE": "structure",
+  "MS PIPE": "structure",
+  "MS FLAT": "structure",
+  "DEMO": "structure",
+  "MS CHANNEL": "structure",
+  "UC": "structure",
+  "CH": "structure",
+  "SQUARE PIPE": "structure",
+  "RECTANGLE PIPE": "structure",
+  "HOLLOW PIPE": "structure",
+  "ISA": "structure",
+  "JACK": "structure",
+  "MS LINER PLATE": "sheet",
+  "END CUT": "sheet",
+  "BSK PLATE": "sheet",
+  "CHQ": "sheet",
+  "ROD": "structure",
+  "FARMA SHEET": "sheet",
+  "ASTM": "structure",
+  "STRIP": "structure",
+  "ROUNDS": "structure",
+  "MS SQUARE BAR": "structure",
+  "HT COIL": "coil",
+  "RHS": "structure",
+  "SHS": "structure",
+  "PIPE NB": "structure",
+  "RSJ POLE": "structure",
+  "CHS": "structure",
+  "BOLT": "structure"
+};
+
+function getCategoryForm(catUpper) {
+  const clean = String(catUpper || '').toUpperCase().replace(/\s+/g, ' ').trim();
+  if (CATEGORY_TYPE_RAW[clean] !== undefined) return CATEGORY_TYPE_RAW[clean];
+  if (clean.includes('HR PLATE') && clean.includes('PM')) return 'sheet';
+  if (clean.includes('COIL')) return 'coil';
+  if (clean.includes('PLATE') || clean.includes('SHEET')) return 'sheet';
+  return 'structure';
+}
+
+function parseSizeByCategory(catUpper, rawSize) {
+  const form = getCategoryForm(catUpper);
+  const sizeStr = String(rawSize ?? '').trim();
+  const upperSize = sizeStr.toUpperCase();
+
+  if (!sizeStr || upperSize === 'UNSPECIFIED' || upperSize === '-' || upperSize === 'NA' || upperSize === 'N/A') {
+    return { form, width: '-', length: '-' };
+  }
+
+  if (form === 'sheet') {
+    // Split on 'X' or 'x' or '*' (e.g., 1500 X 6000 or 1250x2500)
+    const parts = sizeStr.split(/\s*[xX*]\s*/);
+    const w = (parts[0] || '').trim() || '-';
+    const l = parts.length > 1 ? (parts.slice(1).join(' x ').trim() || '-') : '-';
+    return { form, width: w, length: l };
+  }
+
+  if (form === 'coil') {
+    return { form, width: sizeStr, length: '-' };
+  }
+
+  // Structure: do not bifurcate size
+  return { form: 'structure', width: '-', length: '-' };
+}
 
 // =================== GLOBAL STATE ===================
 let activeRows = [];
@@ -444,6 +658,7 @@ function hideBanner() { document.getElementById('statusBanner').classList.add('h
 function showLoading(msg) { document.getElementById('loadingProgressText').textContent = msg; document.getElementById('loadingOverlay').classList.remove('hidden'); }
 function hideLoading() { document.getElementById('loadingOverlay').classList.add('hidden'); }
 
+// Date is in MM/DD/YYYY format in EnquiryMaster
 function parseDateISO(raw) {
   if (!raw) return '';
   if (typeof raw === 'number' && raw > 20000) {
@@ -454,31 +669,34 @@ function parseDateISO(raw) {
   const isoMatch = s.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})/);
   if (isoMatch) return `${isoMatch[1]}-${isoMatch[2].padStart(2,'0')}-${isoMatch[3].padStart(2,'0')}`;
 
+  // MM/DD/YYYY
   const mdyMatch = s.match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})/);
   if (mdyMatch) {
     const m = parseInt(mdyMatch[1], 10);
     const d = parseInt(mdyMatch[2], 10);
-    return `${mdyMatch[3]}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    const y = parseInt(mdyMatch[3], 10);
+    return `${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
   }
   const d = new Date(s);
   if (!Number.isNaN(d.getTime())) return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
   return s;
 }
 
-function fmtDateDMY(isoStr) {
+// Display in MM/DD/YYYY format matching requirement
+function fmtDateMDY(isoStr) {
   if (!isoStr || isoStr === '-') return isoStr || '-';
   const m = String(isoStr).trim().match(/^(\d{4})-(\d{2})-(\d{2})$/);
   if (!m) return isoStr;
-  return `${m[3]}/${m[2]}/${m[1]}`;
+  return `${m[2]}/${m[3]}/${m[1]}`;
 }
 
-function parseDMYToISO(dmyStr) {
-  if (!dmyStr) return '';
-  const s = String(dmyStr).trim();
+function parseMDYToISO(mdyStr) {
+  if (!mdyStr) return '';
+  const s = String(mdyStr).trim();
   const m = s.match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})$/);
   if (!m) return '';
-  const day = parseInt(m[1], 10);
-  const month = parseInt(m[2], 10);
+  const month = parseInt(m[1], 10);
+  const day = parseInt(m[2], 10);
   const year = parseInt(m[3], 10);
   if (month < 1 || month > 12 || day < 1 || day > 31) return '';
   const dt = new Date(Date.UTC(year, month - 1, day));
@@ -490,7 +708,7 @@ function setDateFilterPair(isoInputId, isoVal) {
   const isoEl = document.getElementById(isoInputId);
   const txtEl = document.getElementById(`${isoInputId}Text`);
   if (isoEl) isoEl.value = isoVal || '';
-  if (txtEl) txtEl.value = isoVal ? fmtDateDMY(isoVal) : '';
+  if (txtEl) txtEl.value = isoVal ? fmtDateMDY(isoVal) : '';
 }
 
 function bindDualDateInput(isoInputId, onChangeCallback) {
@@ -507,7 +725,7 @@ function bindDualDateInput(isoInputId, onChangeCallback) {
 
   if (isoEl) {
     isoEl.addEventListener('change', () => {
-      if (txtEl) txtEl.value = isoEl.value ? fmtDateDMY(isoEl.value) : '';
+      if (txtEl) txtEl.value = isoEl.value ? fmtDateMDY(isoEl.value) : '';
       onChangeCallback();
     });
   }
@@ -523,7 +741,7 @@ function bindDualDateInput(isoInputId, onChangeCallback) {
         if (isoEl) isoEl.value = '';
         onChangeCallback();
       } else if (txtEl.value.length === 10) {
-        const parsed = parseDMYToISO(txtEl.value);
+        const parsed = parseMDYToISO(txtEl.value);
         if (parsed && isoEl) {
           isoEl.value = parsed;
           onChangeCallback();
@@ -536,12 +754,12 @@ function bindDualDateInput(isoInputId, onChangeCallback) {
         if (isoEl) isoEl.value = '';
         return;
       }
-      const parsed = parseDMYToISO(txtEl.value);
+      const parsed = parseMDYToISO(txtEl.value);
       if (parsed) {
         if (isoEl) isoEl.value = parsed;
-        txtEl.value = fmtDateDMY(parsed);
+        txtEl.value = fmtDateMDY(parsed);
       } else {
-        txtEl.value = isoEl && isoEl.value ? fmtDateDMY(isoEl.value) : '';
+        txtEl.value = isoEl && isoEl.value ? fmtDateMDY(isoEl.value) : '';
       }
     });
   }
@@ -551,29 +769,6 @@ function num(v, fb = null) {
   if (v === null || v === undefined || v === '') return fb;
   const n = parseFloat(String(v).replace(/[,₹\s]/g, ''));
   return Number.isFinite(n) ? n : fb;
-}
-
-function parseTimeToMins(val) {
-  if (!val) return null;
-  const str = String(val).trim();
-  if (!str || str.includes('1899') || str.toLowerCase() === 'nan') return null;
-
-  const ampmMatch = str.match(/^(\d{1,2}):(\d{2})(?::(\d{2}(?:\.\d+)?))?\s*(AM|PM)$/i);
-  if (ampmMatch) {
-    let h = parseInt(ampmMatch[1], 10);
-    const m = parseInt(ampmMatch[2], 10);
-    const s = ampmMatch[3] ? parseFloat(ampmMatch[3]) : 0;
-    const period = ampmMatch[4].toUpperCase();
-    if (period === 'PM' && h < 12) h += 12;
-    if (period === 'AM' && h === 12) h = 0;
-    return h * 60 + m + (s / 60);
-  }
-
-  const parts = str.split(':');
-  if (parts.length < 2) return null;
-  const h = parseInt(parts[0], 10), m = parseInt(parts[1], 10);
-  const s = parts[2] ? parseFloat(parts[2]) : 0;
-  return (isNaN(h) || isNaN(m)) ? null : h * 60 + m + (s / 60);
 }
 
 function getField(row, keys, fallback = '') {
@@ -593,7 +788,14 @@ function getField(row, keys, fallback = '') {
   return fallback;
 }
 
-// =================== EXPANDED MULTI-SELECT COMPONENT ===================
+function normalizeStatus(rawStatus) {
+  const s = String(rawStatus || 'OPEN').toUpperCase().trim();
+  if (s === 'CONFIRMED' || s.startsWith('CONF')) return 'CONFIRMED';
+  if (s === 'CANCELLED' || s === 'CANCELED' || s === 'CLOSED' || s.startsWith('CANC') || s.startsWith('CLOS')) return 'CLOSED';
+  return 'OPEN';
+}
+
+// =================== MULTI-SELECT COMPONENT ===================
 class CustomMultiSelect {
   constructor(containerId, placeholder, onChange) {
     this.containerId = containerId;
@@ -631,7 +833,7 @@ class CustomMultiSelect {
         </div>
       </div>
     `;
-    
+
     const btn = el.querySelector('.ms-btn');
     const dropdown = el.querySelector('.ms-dropdown');
     const list = el.querySelector('.ms-list');
@@ -756,87 +958,108 @@ class CustomMultiSelect {
   }
 }
 
-// =================== DATA PROCESSING ===================
+// =================== DATA ENRICHMENT & SINGLE ORDER GROUPING ===================
 function buildEnrichedRecords(rows) {
-  const valid = rows.filter(r => String(getField(r, ['CustomerName', 'Customer Name', 'customer'])).trim() !== '').map((r, idx) => {
-    const customer = String(getField(r, ['CustomerName', 'Customer Name', 'customer'])).trim();
-    const customerKey = customer.toUpperCase().replace(/\s+/g, ' ');
-    const date = parseDateISO(getField(r, ['Date', 'date']));
-    
-    const recMins = parseTimeToMins(getField(r, ['EnquiryReceivedTime', 'Enquiry Received Time']));
-    const repMins = parseTimeToMins(getField(r, ['ReplyTime', 'Reply Time']));
-    let replyMins = null;
-    if (recMins !== null && repMins !== null) {
-        let diff = repMins - recMins;
-        if (diff < -60 && recMins >= 600 && repMins <= 480) diff = (repMins + 720) - recMins;
-        if (diff >= 0) replyMins = diff;
-    }
+  const valid = rows
+    .filter(r => String(getField(r, ['CustomerName', 'Customer Name', 'customer'])).trim() !== '')
+    .map((r, idx) => {
+      const customer = String(getField(r, ['CustomerName', 'Customer Name', 'customer'])).trim();
+      const customerKey = customer.toUpperCase().replace(/\s+/g, ' ');
+      const date = parseDateISO(getField(r, ['Date', 'date']));
+      const category = String(getField(r, ['Category', 'category'], 'UNSPECIFIED')).toUpperCase().trim() || 'UNSPECIFIED';
+      const grade = String(getField(r, ['Grade', 'grade'], 'UNSPECIFIED')).toUpperCase().trim() || 'UNSPECIFIED';
+      // ItemName represents Thickness
+      const itemName = String(getField(r, ['ItemName', 'Item Name', 'Thickness'], 'UNSPECIFIED')).toUpperCase().trim() || 'UNSPECIFIED';
+      const rawSize = String(getField(r, ['Size', 'size'], '')).trim();
+      const sizeParsed = parseSizeByCategory(category, rawSize);
+      const sizeDisplay = rawSize ? rawSize.toUpperCase() : 'UNSPECIFIED';
 
-    const rawStatus = String(getField(r, ['Status', 'status'], 'OPEN')).toUpperCase().trim();
-    const rawAvail = String(getField(r, ['MaterialAvailability', 'Material Availability'], 'UNSPECIFIED')).toUpperCase().trim();
-    const rawNeg = String(getField(r, ['Negotiation', 'negotiation'], 'UNSPECIFIED')).toUpperCase().trim();
+      const rawStatus = String(getField(r, ['Status', 'status'], 'OPEN')).toUpperCase().trim();
+      const status = normalizeStatus(rawStatus);
+      const rawAvail = String(getField(r, ['MaterialAvailability', 'Material Availability'], 'UNSPECIFIED')).toUpperCase().trim();
+      const rawNeg = String(getField(r, ['Negotiation', 'negotiation'], 'UNSPECIFIED')).toUpperCase().trim();
+      const remarks = String(getField(r, ['Remarks', 'remarks'], 'NO REMARKS')).toUpperCase().trim() || 'NO REMARKS';
 
-    return {
-      sNo: String(getField(r, ['S-No', 'SNo', 'S.No', 'sNo'], idx + 1)).trim(),
-      date,
-      dateDisplay: fmtDateDMY(date),
-      through: String(getField(r, ['Through', 'through'], 'UNSPECIFIED')).toUpperCase().trim(),
-      salesExec: String(getField(r, ['SalesExecutive', 'Sales Executive'], 'UNASSIGNED')).toUpperCase().trim(),
-      customer,
-      customerKey,
-      category: String(getField(r, ['Category', 'category'], 'UNSPECIFIED')).toUpperCase().trim(),
-      grade: String(getField(r, ['Grade', 'grade'], 'UNSPECIFIED')).toUpperCase().trim(),
-      itemName: String(getField(r, ['ItemName', 'Item Name'], 'UNSPECIFIED')).toUpperCase().trim(),
-      size: String(getField(r, ['Size', 'size'], 'UNSPECIFIED')).toUpperCase().trim(),
-      qtyMt: num(getField(r, ['QTY', 'QTY_MT', 'Qty'], 0), 0),
-      rate: num(getField(r, ['Rate', 'rate'], null), null),
-      avail: rawAvail || 'UNSPECIFIED',
-      negotiation: rawNeg || 'UNSPECIFIED',
-      remarks: String(getField(r, ['Remarks', 'remarks'], 'NO REMARKS')).toUpperCase().trim() || 'NO REMARKS',
-      status: ['CONFIRMED','OPEN','CLOSED'].includes(rawStatus) ? rawStatus : 'OPEN',
-      replyMins,
-      precomputedOrderId: String(getField(r, ['Order_ID', 'OrderID'], '')).trim()
-    };
-  });
+      const qtyVal = num(getField(r, ['QTY', 'QTY_MT', 'Qty'], 0), 0);
+      const rateVal = num(getField(r, ['Rate', 'rate'], 0), 0);
 
-  valid.sort((a, b) => a.date.localeCompare(b.date));
+      return {
+        rowIndex: idx,
+        sNo: String(getField(r, ['S-No', 'SNo', 'S.No', 'sNo'], idx + 1)).trim(),
+        date,
+        dateDisplay: fmtDateMDY(date),
+        enquiryReceivedTime: String(getField(r, ['EnquiryReceivedTime', 'Enquiry Received Time'], '')).trim(),
+        through: String(getField(r, ['Through', 'through'], 'UNSPECIFIED')).toUpperCase().trim(),
+        salesExec: String(getField(r, ['SalesExecutive', 'Sales Executive'], 'UNASSIGNED')).toUpperCase().trim(),
+        customer,
+        customerKey,
+        category,
+        categoryForm: sizeParsed.form,
+        grade,
+        itemName,
+        thickness: itemName,
+        size: sizeDisplay,
+        width: sizeParsed.width,
+        length: sizeParsed.length,
+        qtyMt: qtyVal,
+        rate: rateVal !== null ? rateVal : 0,
+        avail: rawAvail || 'UNSPECIFIED',
+        replyTime: String(getField(r, ['ReplyTime', 'Reply Time'], '')).trim(),
+        negotiation: rawNeg || 'UNSPECIFIED',
+        remarks,
+        rawStatus,
+        status
+      };
+    });
 
-  let seq = 0, prevCust = null, prevDate = null;
+  // Sort chronologically while preserving row sequence for continuous customer name blocks
+  valid.sort((a, b) => a.date.localeCompare(b.date) || (a.rowIndex - b.rowIndex));
+
+  // Continuous CustomerName block = single Order until the next customer name appears
+  let seq = 0;
+  let prevCustKey = null;
   const withOrders = valid.map(r => {
-    let orderId = r.precomputedOrderId;
-    if (!orderId) {
-      if (r.customerKey !== prevCust || r.date !== prevDate) {
-        seq += 1; prevCust = r.customerKey; prevDate = r.date;
-      }
-      orderId = `ORD-${String(seq).padStart(5, '0')}`;
-    } else {
-      prevCust = r.customerKey; prevDate = r.date;
+    if (r.customerKey !== prevCustKey) {
+      seq += 1;
+      prevCustKey = r.customerKey;
     }
-    return { ...r, orderId };
+    return { ...r, orderId: `ORD-${String(seq).padStart(5, '0')}` };
   });
 
+  // Reference date: latest date in dataset (fallback today)
   const allDates = withOrders.map(r => r.date).filter(Boolean).sort();
   const maxDateStr = allDates[allDates.length - 1] || new Date().toISOString().slice(0, 10);
   const maxMs = new Date(maxDateStr + 'T00:00:00').getTime();
 
-  const lastConf = new Map(), lastAny = new Map();
+  const lastConf = new Map();
+  const lastAny = new Map();
   withOrders.forEach(r => {
     if (!r.date) return;
     if (!lastAny.has(r.customerKey) || r.date > lastAny.get(r.customerKey)) lastAny.set(r.customerKey, r.date);
-    if (r.status === 'CONFIRMED' && (!lastConf.has(r.customerKey) || r.date > lastConf.get(r.customerKey))) lastConf.set(r.customerKey, r.date);
+    if (r.status === 'CONFIRMED' && (!lastConf.has(r.customerKey) || r.date > lastConf.get(r.customerKey))) {
+      lastConf.set(r.customerKey, r.date);
+    }
   });
 
   return withOrders.map(r => {
     const lc = lastConf.get(r.customerKey) || '';
     const la = lastAny.get(r.customerKey) || '';
-    const basis = lc || la;
+    const basisDate = lc || la;
     let days = 0;
-    if (basis) days = Math.max(0, Math.round((maxMs - new Date(basis + 'T00:00:00').getTime()) / 86400000));
-    return { ...r, lastConfirmedDate: lc, lastAnyDate: la, daysSinceLastConfirmed: days, inactiveOver30Days: days > 30 };
+    if (basisDate) {
+      days = Math.max(0, Math.round((maxMs - new Date(basisDate + 'T00:00:00').getTime()) / 86400000));
+    }
+    return {
+      ...r,
+      lastConfirmedDate: lc,
+      lastAnyDate: la,
+      daysInactive: days,
+      inactiveOver30Days: days > 30
+    };
   });
 }
 
-// =================== DIRECT GOOGLE SHEET FETCH ===================
+// =================== GOOGLE SHEET FETCH ===================
 async function loadFromGoogleSheet(preserveFilters = false) {
   const syncIcon = document.getElementById('syncIcon');
   if (syncIcon) syncIcon.classList.add('animate-spin');
@@ -867,7 +1090,7 @@ async function loadFromGoogleSheet(preserveFilters = false) {
 
     const nowTime = new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
     const badge = document.getElementById('datasetBadge');
-    badge.textContent = `Google Sheet (${GOOGLE_SHEET_TAB}) • ${fmt(activeRows.length)} rows • Synced ${nowTime}`;
+    badge.textContent = `EnquiryMaster • ${fmt(activeRows.length)} rows • Synced ${nowTime}`;
     badge.className = "inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] sm:text-xs font-semibold bg-emerald-50 text-emerald-900 border border-emerald-200 truncate";
 
     populateFilters();
@@ -875,19 +1098,19 @@ async function loadFromGoogleSheet(preserveFilters = false) {
     else resetFilters();
 
     hideLoading();
-    showBanner(`✅ Synced ${fmt(activeRows.length)} live rows from Google Sheet (${GOOGLE_SHEET_TAB}) at ${nowTime}.`, 'success');
+    showBanner(`Synced ${fmt(activeRows.length)} rows from ${GOOGLE_SHEET_TAB} at ${nowTime}.`, 'success');
   } catch (err) {
     hideLoading();
     const badge = document.getElementById('datasetBadge');
     badge.textContent = `Google Sheet Sync Failed`;
     badge.className = "inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] sm:text-xs font-semibold bg-rose-50 text-rose-900 border border-rose-200 truncate";
-    showBanner(`⚠️ ${err.message}`, 'error');
+    showBanner(`Sync notice: ${err.message} You can use "Upload File" to load a local CSV or Excel file.`, 'error');
   } finally {
     if (syncIcon) syncIcon.classList.remove('animate-spin');
   }
 }
 
-// =================== LOCAL FILE FALLBACK ===================
+// =================== LOCAL FILE UPLOAD ===================
 function handleFileUpload(file) {
   if (!file) return;
   showLoading("Reading local file...");
@@ -899,20 +1122,20 @@ function handleFileUpload(file) {
       const sheetName = wb.SheetNames.includes(GOOGLE_SHEET_TAB) ? GOOGLE_SHEET_TAB : wb.SheetNames[0];
       showLoading(`Parsing sheet "${sheetName}"...`);
       const rows = XLSX.utils.sheet_to_json(wb.Sheets[sheetName], { defval: '' });
-      
+
       showLoading(`Processing ${rows.length} rows...`);
       setTimeout(() => {
         activeRows = buildEnrichedRecords(rows);
         if (!activeRows.length) throw new Error("No valid customer rows found.");
-        
+
         document.getElementById('uploadFileName').textContent = file.name;
-        document.getElementById('datasetBadge').textContent = `${file.name} • ${fmt(activeRows.length)} rows`;
+        document.getElementById('datasetBadge').textContent = `${file.name} (${sheetName}) • ${fmt(activeRows.length)} rows`;
         document.getElementById('datasetBadge').className = "inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] sm:text-xs font-semibold bg-blue-50 text-blue-900 border border-blue-200 truncate";
-        
+
         populateFilters();
         resetFilters();
         hideLoading();
-        showBanner(`✅ Loaded ${fmt(activeRows.length)} rows from local file "${file.name}".`, 'success');
+        showBanner(`Loaded ${fmt(activeRows.length)} rows from "${file.name}".`, 'success');
       }, 50);
     } catch (err) {
       hideLoading();
@@ -922,38 +1145,32 @@ function handleFileUpload(file) {
   reader.readAsArrayBuffer(file);
 }
 
-// =================== FILTERS LOGIC ===================
+// =================== FILTERS ===================
 function populateFilters() {
-  const uniq = fn => [...new Set(activeRows.map(fn).filter(Boolean))].sort((a, b) => a.localeCompare(b));
-  
-  if (!multiSelects.filterExec) {
+  const uniq = fn => [...new Set(activeRows.map(fn).filter(v => v !== undefined && v !== null && String(v).trim() !== ''))].sort((a, b) => String(a).localeCompare(String(b), undefined, { numeric: true }));
+
+  if (!multiSelects.filterCustomer) {
     const triggerChange = () => renderAll();
-    multiSelects.filterExec = new CustomMultiSelect('filterExec', 'All', triggerChange);
-    multiSelects.filterCategory = new CustomMultiSelect('filterCategory', 'All', triggerChange);
-    multiSelects.filterGrade = new CustomMultiSelect('filterGrade', 'All', triggerChange);
-    multiSelects.filterItemName = new CustomMultiSelect('filterItemName', 'All', triggerChange);
-    multiSelects.filterSize = new CustomMultiSelect('filterSize', 'All', triggerChange);
-    multiSelects.filterThrough = new CustomMultiSelect('filterThrough', 'All', triggerChange);
-    multiSelects.filterStatus = new CustomMultiSelect('filterStatus', 'All', triggerChange);
+    multiSelects.filterCustomer = new CustomMultiSelect('filterCustomer', 'All Customers', triggerChange);
+    multiSelects.filterExec = new CustomMultiSelect('filterExec', 'All Executives', triggerChange);
+    multiSelects.filterCategory = new CustomMultiSelect('filterCategory', 'All Categories', triggerChange);
+    multiSelects.filterGrade = new CustomMultiSelect('filterGrade', 'All Grades', triggerChange);
+    multiSelects.filterItemName = new CustomMultiSelect('filterItemName', 'All Thickness', triggerChange);
+    multiSelects.filterWidth = new CustomMultiSelect('filterWidth', 'All Widths', triggerChange);
+    multiSelects.filterLength = new CustomMultiSelect('filterLength', 'All Lengths', triggerChange);
+    multiSelects.filterAvail = new CustomMultiSelect('filterAvail', 'All Availability', triggerChange);
+    multiSelects.filterStatus = new CustomMultiSelect('filterStatus', 'All Status', triggerChange);
   }
 
+  multiSelects.filterCustomer.setOptions(uniq(r => r.customer));
   multiSelects.filterExec.setOptions(uniq(r => r.salesExec));
   multiSelects.filterCategory.setOptions(uniq(r => r.category));
   multiSelects.filterGrade.setOptions(uniq(r => r.grade));
   multiSelects.filterItemName.setOptions(uniq(r => r.itemName));
-  multiSelects.filterSize.setOptions(uniq(r => r.size));
-  multiSelects.filterThrough.setOptions(uniq(r => r.through));
+  multiSelects.filterWidth.setOptions(uniq(r => r.width));
+  multiSelects.filterLength.setOptions(uniq(r => r.length));
+  multiSelects.filterAvail.setOptions(uniq(r => r.avail));
   multiSelects.filterStatus.setOptions(['CONFIRMED', 'OPEN', 'CLOSED']);
-
-  const nwaySizeEl = document.getElementById('nwaySizeFilter');
-  if (nwaySizeEl) {
-    const prevNwaySize = nwaySizeEl.value;
-    const sizes = uniq(r => r.size);
-    nwaySizeEl.innerHTML = `<option value="ALL">Size: All</option>` + sizes.map(v => `<option value="${esc(v)}">${esc(v)}</option>`).join('');
-    if (prevNwaySize && sizes.includes(prevNwaySize)) nwaySizeEl.value = prevNwaySize;
-  }
-  
-  document.getElementById('customerDatalist').innerHTML = uniq(r => r.customer).map(c => `<option value="${esc(c)}"></option>`).join('');
 }
 
 function computeDefaultCompareRange(dF, dT) {
@@ -999,19 +1216,13 @@ function resetFilters() {
   setDateFilterPair('filterDateTo', dates[dates.length - 1] || '');
   setDateFilterPair('compareDateFrom', '');
   setDateFilterPair('compareDateTo', '');
-  
-  if (multiSelects.filterExec) {
-    ['filterExec','filterCategory','filterGrade','filterItemName','filterSize','filterThrough','filterStatus'].forEach(id => {
-      if (multiSelects[id]) multiSelects[id].clear();
-    });
-  }
-  
-  document.getElementById('filterCustomer').value = '';
+
+  Object.values(multiSelects).forEach(ms => { if (ms) ms.clear(); });
+
   document.getElementById('filterCompare').checked = false;
   syncComparePanelVisibility(false);
   document.getElementById('filterInactive30').checked = false;
   document.getElementById('ciStatusFilter').value = 'ALL';
-  if (document.getElementById('nwaySizeFilter')) document.getElementById('nwaySizeFilter').value = 'ALL';
   expandedCustomers.clear();
   renderAll();
 }
@@ -1019,29 +1230,29 @@ function resetFilters() {
 function getFilteredRows(overrideDateFrom = null, overrideDateTo = null) {
   const dF = overrideDateFrom !== null ? overrideDateFrom : document.getElementById('filterDateFrom').value;
   const dT = overrideDateTo !== null ? overrideDateTo : document.getElementById('filterDateTo').value;
-  const cust = document.getElementById('filterCustomer').value.trim().toLowerCase();
-  
+
+  const custArr = multiSelects.filterCustomer ? multiSelects.filterCustomer.getSelected() : [];
   const execArr = multiSelects.filterExec ? multiSelects.filterExec.getSelected() : [];
   const catArr = multiSelects.filterCategory ? multiSelects.filterCategory.getSelected() : [];
   const grArr = multiSelects.filterGrade ? multiSelects.filterGrade.getSelected() : [];
   const itemArr = multiSelects.filterItemName ? multiSelects.filterItemName.getSelected() : [];
-  const sizeArr = multiSelects.filterSize ? multiSelects.filterSize.getSelected() : [];
-  const throughArr = multiSelects.filterThrough ? multiSelects.filterThrough.getSelected() : [];
+  const widthArr = multiSelects.filterWidth ? multiSelects.filterWidth.getSelected() : [];
+  const lengthArr = multiSelects.filterLength ? multiSelects.filterLength.getSelected() : [];
+  const availArr = multiSelects.filterAvail ? multiSelects.filterAvail.getSelected() : [];
   const statusArr = multiSelects.filterStatus ? multiSelects.filterStatus.getSelected() : [];
 
   return activeRows.filter(r => {
     if (dF && r.date < dF) return false;
     if (dT && r.date > dT) return false;
-    if (cust && !r.customer.toLowerCase().includes(cust)) return false;
-    
+    if (custArr.length > 0 && !custArr.includes(r.customer)) return false;
     if (execArr.length > 0 && !execArr.includes(r.salesExec)) return false;
     if (catArr.length > 0 && !catArr.includes(r.category)) return false;
     if (grArr.length > 0 && !grArr.includes(r.grade)) return false;
     if (itemArr.length > 0 && !itemArr.includes(r.itemName)) return false;
-    if (sizeArr.length > 0 && !sizeArr.includes(r.size)) return false;
-    if (throughArr.length > 0 && !throughArr.includes(r.through)) return false;
+    if (widthArr.length > 0 && !widthArr.includes(r.width)) return false;
+    if (lengthArr.length > 0 && !lengthArr.includes(r.length)) return false;
+    if (availArr.length > 0 && !availArr.includes(r.avail)) return false;
     if (statusArr.length > 0 && !statusArr.includes(r.status)) return false;
-
     return true;
   });
 }
@@ -1066,48 +1277,32 @@ function formatVarHtml(curr, prev, decimals = 0, suffix = '') {
   return `<div class="text-[10px] font-semibold ${cls} mt-1 leading-tight">${arrow} ${sign}${fmt(Math.abs(diff), decimals)}${suffix} (${pctStr})</div>`;
 }
 
-// Helper for tonnage-weighted average rate
-function calcQtyWeightedRate(rateEntries) {
-  let weightedSum = 0, weightQty = 0, simpleSum = 0;
-  rateEntries.forEach(x => {
-    const r = typeof x === 'number' ? x : x.rate;
-    const q = typeof x === 'number' ? 0 : (x.qty || 0);
-    simpleSum += r;
-    if (q > 0) {
-      weightedSum += r * q;
-      weightQty += q;
-    }
-  });
-  if (!rateEntries.length) return 0;
-  return weightQty > 0 ? (weightedSum / weightQty) : (simpleSum / rateEntries.length);
+function calcSimpleAvgRate(rateList) {
+  if (!rateList || !rateList.length) return 0;
+  return rateList.reduce((a, b) => a + b, 0) / rateList.length;
 }
 
-// =================== RENDER: KPIs ===================
+// =================== KPI RENDERING ===================
 function renderKPIs(rows, compState = { enabled: false, rows: [] }) {
-  const orders = new Set(rows.map(r => r.orderId));
   const custs = new Set(rows.map(r => r.customerKey));
   const totalQty = rows.reduce((s, r) => s + r.qtyMt, 0);
-  const confRows = rows.filter(r => r.status === 'CONFIRMED');
-  const confQty = confRows.reduce((s, r) => s + r.qtyMt, 0);
+  const sumRate = rows.reduce((s, r) => s + (r.rate || 0), 0);
+  const confQty = rows.filter(r => r.status === 'CONFIRMED').reduce((s, r) => s + r.qtyMt, 0);
   const openQty = rows.filter(r => r.status === 'OPEN').reduce((s, r) => s + r.qtyMt, 0);
   const closedQty = rows.filter(r => r.status === 'CLOSED').reduce((s, r) => s + r.qtyMt, 0);
   const conv = totalQty > 0 ? (confQty / totalQty) * 100 : 0;
-  const replies = rows.map(r => r.replyMins).filter(v => v !== null);
-  const avgReply = replies.length ? replies.reduce((a, b) => a + b, 0) / replies.length : 0;
-  const dormant = new Set(rows.filter(r => r.inactiveOver30Days).map(r => r.customerKey));
 
-  document.getElementById('kpiCustomers').innerHTML = fmt(custs.size);
-  document.getElementById('kpiOrders').innerHTML = fmt(orders.size);
-  document.getElementById('kpiLineItems').innerHTML = fmt(rows.length);
-  document.getElementById('kpiTotalQty').innerHTML = `${fmt(totalQty, 2)} <span class="text-xs font-normal text-slate-500">MT</span>`;
-  document.getElementById('kpiAvgReply').innerHTML = `${avgReply.toFixed(1)} <span class="text-xs font-normal text-slate-500">m</span>`;
-  document.getElementById('kpiConfQty').innerHTML = `${fmt(confQty, 2)} <span class="text-xs font-normal">MT</span>`;
-  document.getElementById('kpiOpenQty').innerHTML = `${fmt(openQty, 2)} <span class="text-xs font-normal">MT</span>`;
-  document.getElementById('kpiClosedQty').innerHTML = `${fmt(closedQty, 2)} <span class="text-xs font-normal">MT</span>`;
-  document.getElementById('kpiConv').innerHTML = `${conv.toFixed(1)}%`;
-  document.getElementById('kpiDormant').innerHTML = fmt(dormant.size);
+  const orders = new Set(rows.map(r => r.orderId));
 
-  document.getElementById('footerStatsText').textContent = `${fmt(rows.length)} items • ${fmt(orders.size)} orders • ${fmt(totalQty, 2)} MT`;
+  document.getElementById('kpiUniqueCustomers').innerHTML = fmt(custs.size);
+  document.getElementById('kpiSumQty').innerHTML = `${fmt(totalQty, 2)}`;
+  document.getElementById('kpiSumRate').innerHTML = `₹${fmt(sumRate, 2)}`;
+  document.getElementById('kpiConfirmedQty').innerHTML = `${fmt(confQty, 2)}`;
+  document.getElementById('kpiOpenQty').innerHTML = `${fmt(openQty, 2)}`;
+  document.getElementById('kpiClosedQty').innerHTML = `${fmt(closedQty, 2)}`;
+  document.getElementById('kpiConvPct').innerHTML = `${conv.toFixed(1)}%`;
+
+  document.getElementById('footerStatsText').textContent = `${fmt(rows.length)} line items • ${fmt(orders.size)} orders • ${fmt(custs.size)} unique customers • Qty: ${fmt(totalQty, 2)}`;
 
   const pF = document.getElementById('filterDateFrom').value;
   const pT = document.getElementById('filterDateTo').value;
@@ -1115,38 +1310,31 @@ function renderKPIs(rows, compState = { enabled: false, rows: [] }) {
 
   if (compState.enabled) {
     const pRows = compState.rows;
-    const pOrders = new Set(pRows.map(r => r.orderId));
     const pCusts = new Set(pRows.map(r => r.customerKey));
     const pTotalQty = pRows.reduce((s, r) => s + r.qtyMt, 0);
-    const pConfRows = pRows.filter(r => r.status === 'CONFIRMED');
-    const pConfQty = pConfRows.reduce((s, r) => s + r.qtyMt, 0);
+    const pSumRate = pRows.reduce((s, r) => s + (r.rate || 0), 0);
+    const pConfQty = pRows.filter(r => r.status === 'CONFIRMED').reduce((s, r) => s + r.qtyMt, 0);
     const pOpenQty = pRows.filter(r => r.status === 'OPEN').reduce((s, r) => s + r.qtyMt, 0);
     const pClosedQty = pRows.filter(r => r.status === 'CLOSED').reduce((s, r) => s + r.qtyMt, 0);
     const pConv = pTotalQty > 0 ? (pConfQty / pTotalQty) * 100 : 0;
-    const pReplies = pRows.map(r => r.replyMins).filter(v => v !== null);
-    const pAvgReply = pReplies.length ? pReplies.reduce((a, b) => a + b, 0) / pReplies.length : 0;
-    const pDormant = new Set(pRows.filter(r => r.inactiveOver30Days).map(r => r.customerKey));
 
-    document.getElementById('kpiCustomers').innerHTML += formatVarHtml(custs.size, pCusts.size, 0);
-    document.getElementById('kpiOrders').innerHTML += formatVarHtml(orders.size, pOrders.size, 0);
-    document.getElementById('kpiLineItems').innerHTML += formatVarHtml(rows.length, pRows.length, 0);
-    document.getElementById('kpiTotalQty').innerHTML += formatVarHtml(totalQty, pTotalQty, 2, ' MT');
-    document.getElementById('kpiAvgReply').innerHTML += formatVarHtml(avgReply, pAvgReply, 1, ' m');
-    document.getElementById('kpiConfQty').innerHTML += formatVarHtml(confQty, pConfQty, 2, ' MT');
-    document.getElementById('kpiOpenQty').innerHTML += formatVarHtml(openQty, pOpenQty, 2, ' MT');
-    document.getElementById('kpiClosedQty').innerHTML += formatVarHtml(closedQty, pClosedQty, 2, ' MT');
-    document.getElementById('kpiConv').innerHTML += formatVarHtml(conv, pConv, 1, '%');
-    document.getElementById('kpiDormant').innerHTML += formatVarHtml(dormant.size, pDormant.size, 0);
+    document.getElementById('kpiUniqueCustomers').innerHTML += formatVarHtml(custs.size, pCusts.size, 0);
+    document.getElementById('kpiSumQty').innerHTML += formatVarHtml(totalQty, pTotalQty, 2);
+    document.getElementById('kpiSumRate').innerHTML += formatVarHtml(sumRate, pSumRate, 2, '₹');
+    document.getElementById('kpiConfirmedQty').innerHTML += formatVarHtml(confQty, pConfQty, 2);
+    document.getElementById('kpiOpenQty').innerHTML += formatVarHtml(openQty, pOpenQty, 2);
+    document.getElementById('kpiClosedQty').innerHTML += formatVarHtml(closedQty, pClosedQty, 2);
+    document.getElementById('kpiConvPct').innerHTML += formatVarHtml(conv, pConv, 1, '%');
 
     if (summaryEl) {
-      summaryEl.innerHTML = `Primary: <b>${pF ? fmtDateDMY(pF) : '-'}</b> to <b>${pT ? fmtDateDMY(pT) : '-'}</b> (${fmt(totalQty, 2)} MT) vs Comp: <b>${fmtDateDMY(compState.cFrom)}</b> to <b>${fmtDateDMY(compState.cTo)}</b> (${fmt(pTotalQty, 2)} MT)`;
+      summaryEl.innerHTML = `Selected: <b>${pF ? fmtDateMDY(pF) : '-'}</b> to <b>${pT ? fmtDateMDY(pT) : '-'}</b> (Qty ${fmt(totalQty, 2)}) vs Compare: <b>${fmtDateMDY(compState.cFrom)}</b> to <b>${fmtDateMDY(compState.cTo)}</b> (Qty ${fmt(pTotalQty, 2)})`;
     }
   } else if (summaryEl) {
     summaryEl.textContent = '';
   }
 }
 
-// =================== RENDER: CHARTS ===================
+// =================== CHARTS RENDERING ===================
 const READABLE_DATALABEL = {
   color: '#ffffff',
   backgroundColor: 'rgba(15, 23, 42, 0.86)',
@@ -1157,7 +1345,7 @@ const READABLE_DATALABEL = {
   formatter: (val) => val > 0 ? (val >= 100 ? Math.round(val).toLocaleString('en-IN') : Number(val).toFixed(1)) : ''
 };
 
-function setChartVarBadge(badgeId, currVal, prevVal, compEnabled, unit = ' MT') {
+function setChartVarBadge(badgeId, currVal, prevVal, compEnabled, unit = '') {
   const el = document.getElementById(badgeId);
   if (!el) return;
   if (!compEnabled) {
@@ -1170,10 +1358,10 @@ function setChartVarBadge(badgeId, currVal, prevVal, compEnabled, unit = ' MT') 
   const arrow = diff > 0 ? '▲' : diff < 0 ? '▼' : '•';
   const cls = diff > 0 ? 'text-emerald-700 bg-emerald-50 border border-emerald-200 px-1.5 py-0.5 rounded' : diff < 0 ? 'text-rose-700 bg-rose-50 border border-rose-200 px-1.5 py-0.5 rounded' : 'text-slate-600 bg-slate-100 px-1.5 py-0.5 rounded';
   el.className = `text-[10px] font-bold ${cls}`;
-  el.textContent = `Var: ${arrow} ${diff >= 0 ? '+' : ''}${fmt(diff, unit === ' MT' ? 2 : 0)}${unit} (${diff >= 0 ? '+' : ''}${pct.toFixed(1)}%)`;
+  el.textContent = `Var: ${arrow} ${diff >= 0 ? '+' : ''}${fmt(diff, 2)}${unit} (${diff >= 0 ? '+' : ''}${pct.toFixed(1)}%)`;
 }
 
-function attachChartVarianceTooltip(cfg, compLookupMap = null, unit = ' MT') {
+function attachChartVarianceTooltip(cfg, compLookupMap = null, unit = '') {
   if (!cfg.options) cfg.options = {};
   if (!cfg.options.plugins) cfg.options.plugins = {};
   cfg.options.plugins.tooltip = {
@@ -1199,67 +1387,107 @@ function mountChart(id, canvasId, cfg) {
   if (!cfg.options) cfg.options = {};
   if (!cfg.options.plugins) cfg.options.plugins = {};
   if (!cfg.options.plugins.datalabels) {
-      cfg.options.plugins.datalabels = { ...READABLE_DATALABEL };
+    cfg.options.plugins.datalabels = { ...READABLE_DATALABEL };
   } else {
-      cfg.options.plugins.datalabels = {
-        backgroundColor: 'rgba(15, 23, 42, 0.86)',
-        borderRadius: 4,
-        padding: { top: 2, bottom: 2, left: 4, right: 4 },
-        font: { weight: 'bold', size: 9 },
-        clip: false,
-        ...cfg.options.plugins.datalabels,
-        color: '#ffffff'
-      };
+    cfg.options.plugins.datalabels = {
+      backgroundColor: 'rgba(15, 23, 42, 0.86)',
+      borderRadius: 4,
+      padding: { top: 2, bottom: 2, left: 4, right: 4 },
+      font: { weight: 'bold', size: 9 },
+      clip: false,
+      ...cfg.options.plugins.datalabels,
+      color: '#ffffff'
+    };
   }
   charts[id] = new Chart(document.getElementById(canvasId).getContext('2d'), cfg);
+}
+
+function buildStatusStackedChart(chartId, canvasId, badgeId, rows, cRows, compEnabled, keyFn, colorHex, limit = 10, horizontal = false) {
+  const m = new Map(), cm = new Map();
+  rows.forEach(r => {
+    const k = keyFn(r);
+    if (!m.has(k)) m.set(k, { c: 0, o: 0, cl: 0 });
+    const e = m.get(k);
+    if (r.status === 'CONFIRMED') e.c += r.qtyMt; else if (r.status === 'OPEN') e.o += r.qtyMt; else e.cl += r.qtyMt;
+  });
+  cRows.forEach(r => {
+    const k = keyFn(r);
+    if (!cm.has(k)) cm.set(k, { c: 0, o: 0, cl: 0 });
+    const e = cm.get(k);
+    if (r.status === 'CONFIRMED') e.c += r.qtyMt; else if (r.status === 'OPEN') e.o += r.qtyMt; else e.cl += r.qtyMt;
+  });
+
+  const sorted = [...m.entries()].sort((a, b) => (b[1].c + b[1].o + b[1].cl) - (a[1].c + a[1].o + a[1].cl)).slice(0, limit);
+  const compMap = new Map();
+  sorted.forEach(([k]) => {
+    const pv = cm.get(k) || { c: 0, o: 0, cl: 0 };
+    compMap.set(`${k}||Confirmed`, pv.c);
+    compMap.set(`${k}||Open`, pv.o);
+    compMap.set(`${k}||Closed`, pv.cl);
+  });
+
+  const currTot = rows.reduce((s, r) => s + r.qtyMt, 0);
+  const prevTot = cRows.reduce((s, r) => s + r.qtyMt, 0);
+  setChartVarBadge(badgeId, currTot, prevTot, compEnabled);
+
+  const cfg = {
+    type: 'bar',
+    data: {
+      labels: sorted.map(([k]) => k),
+      datasets: [
+        { label: 'Confirmed', data: sorted.map(([, v]) => +v.c.toFixed(2)), backgroundColor: '#15803D' },
+        { label: 'Open', data: sorted.map(([, v]) => +v.o.toFixed(2)), backgroundColor: '#D97706' },
+        { label: 'Closed', data: sorted.map(([, v]) => +v.cl.toFixed(2)), backgroundColor: '#DC2626' }
+      ]
+    },
+    options: {
+      indexAxis: horizontal ? 'y' : 'x',
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: { legend: { position: 'top', labels: { boxWidth: 10 } } },
+      scales: horizontal
+        ? { x: { stacked: true, beginAtZero: true }, y: { stacked: true } }
+        : { x: { stacked: true }, y: { stacked: true, beginAtZero: true } }
+    }
+  };
+  attachChartVarianceTooltip(cfg, compEnabled ? compMap : null, '');
+  mountChart(chartId, canvasId, cfg);
 }
 
 function renderCharts(rows, compState = { enabled: false, rows: [] }) {
   const compEnabled = compState.enabled;
   const cRows = compEnabled ? compState.rows : [];
+  const currTot = rows.reduce((s, r) => s + r.qtyMt, 0);
+  const prevTot = cRows.reduce((s, r) => s + r.qtyMt, 0);
 
-  const ex = new Map(), cEx = new Map();
-  rows.forEach(r => {
-    if (!ex.has(r.salesExec)) ex.set(r.salesExec, { c:0, o:0, cl:0 });
-    const e = ex.get(r.salesExec);
-    if (r.status === 'CONFIRMED') e.c += r.qtyMt; else if (r.status === 'OPEN') e.o += r.qtyMt; else e.cl += r.qtyMt;
-  });
-  cRows.forEach(r => {
-    if (!cEx.has(r.salesExec)) cEx.set(r.salesExec, { c:0, o:0, cl:0 });
-    const e = cEx.get(r.salesExec);
-    if (r.status === 'CONFIRMED') e.c += r.qtyMt; else if (r.status === 'OPEN') e.o += r.qtyMt; else e.cl += r.qtyMt;
-  });
-  const exS = [...ex.entries()].sort((a, b) => (b[1].c + b[1].o + b[1].cl) - (a[1].c + a[1].o + a[1].cl));
-  const exMap = new Map();
-  exS.forEach(([k]) => {
-    const pv = cEx.get(k) || { c:0, o:0, cl:0 };
-    exMap.set(`${k}||Confirmed`, pv.c);
-    exMap.set(`${k}||Open`, pv.o);
-    exMap.set(`${k}||Closed`, pv.cl);
-  });
-  const exCurrTot = rows.reduce((s,r)=>s+r.qtyMt,0), exPrevTot = cRows.reduce((s,r)=>s+r.qtyMt,0);
-  setChartVarBadge('varBadge_exec', exCurrTot, exPrevTot, compEnabled, ' MT');
-  const cfgExec = {
-    type: 'bar',
-    data: { labels: exS.map(([k]) => k), datasets: [
-      { label:'Confirmed', data: exS.map(([, v]) => +v.c.toFixed(2)), backgroundColor:'#15803D' },
-      { label:'Open', data: exS.map(([, v]) => +v.o.toFixed(2)), backgroundColor:'#D97706' },
-      { label:'Closed', data: exS.map(([, v]) => +v.cl.toFixed(2)), backgroundColor:'#DC2626' }
-    ]},
-    options: { responsive:true, maintainAspectRatio:false, plugins: { legend: { position:'top', labels:{boxWidth:10} } }, scales: { x: { stacked: true }, y: { stacked: true, beginAtZero:true } } }
-  };
-  attachChartVarianceTooltip(cfgExec, compEnabled ? exMap : null, ' MT');
-  mountChart('exec', 'chartExecStatus', cfgExec);
+  // 1. Top Customers Wise Qty Based on Status
+  buildStatusStackedChart('topCustStatus', 'chartTopCustStatus', 'varBadge_cust', rows, cRows, compEnabled, r => r.customer, '#0369A1', 10, true);
 
+  // 2. Sales Executive Wise Qty Based on Status
+  buildStatusStackedChart('execStatus', 'chartExecStatus', 'varBadge_exec', rows, cRows, compEnabled, r => r.salesExec, '#1E3A8A', 12, false);
+
+  // 3. Status By Percentage (Qty basis)
   const stQty = { CONFIRMED: 0, OPEN: 0, CLOSED: 0 };
   const cStQty = { CONFIRMED: 0, OPEN: 0, CLOSED: 0 };
   rows.forEach(r => stQty[r.status] += r.qtyMt);
   cRows.forEach(r => cStQty[r.status] += r.qtyMt);
-  setChartVarBadge('varBadge_statusPct', exCurrTot, exPrevTot, compEnabled, ' MT');
+  setChartVarBadge('varBadge_statusPct', currTot, prevTot, compEnabled);
   const cfgStatusPct = {
     type: 'doughnut',
-    data: { labels: Object.keys(stQty), datasets: [{ data: Object.values(stQty).map(v => +v.toFixed(2)), backgroundColor: ['#15803D','#D97706','#DC2626'] }] },
-    options: { responsive:true, maintainAspectRatio:false, plugins: { datalabels: { color:'#fff', formatter: (val, ctx) => { const total = ctx.dataset.data.reduce((a,b)=>a+b,0); return total ? Math.round((val/total)*100)+'%' : '0%'; } } } }
+    data: { labels: Object.keys(stQty), datasets: [{ data: Object.values(stQty).map(v => +v.toFixed(2)), backgroundColor: ['#15803D', '#D97706', '#DC2626'] }] },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        datalabels: {
+          color: '#fff',
+          formatter: (val, ctx) => {
+            const total = ctx.dataset.data.reduce((a, b) => a + b, 0);
+            return total ? Math.round((val / total) * 100) + '%' : '0%';
+          }
+        }
+      }
+    }
   };
   if (compEnabled) {
     cfgStatusPct.options.plugins.tooltip = {
@@ -1269,190 +1497,128 @@ function renderCharts(rows, compState = { enabled: false, rows: [] }) {
           const curr = stQty[k] || 0;
           const prev = cStQty[k] || 0;
           const diff = curr - prev;
-          return `${k}: ${fmt(curr, 2)} MT (Comp: ${fmt(prev, 2)} MT | Var: ${diff >= 0 ? '+' : ''}${fmt(diff, 2)} MT)`;
+          return `${k}: ${fmt(curr, 2)} (Comp: ${fmt(prev, 2)} | Var: ${diff >= 0 ? '+' : ''}${fmt(diff, 2)})`;
         }
       }
     };
   }
   mountChart('statusPct', 'chartStatusPct', cfgStatusPct);
 
-  const cat = new Map(), cCat = new Map();
-  rows.forEach(r => {
-    if (!cat.has(r.category)) cat.set(r.category, { c:0, o:0, cl:0 });
-    const x = cat.get(r.category);
-    if (r.status === 'CONFIRMED') x.c += r.qtyMt; else if (r.status === 'OPEN') x.o += r.qtyMt; else x.cl += r.qtyMt;
-  });
-  cRows.forEach(r => {
-    if (!cCat.has(r.category)) cCat.set(r.category, { c:0, o:0, cl:0 });
-    const x = cCat.get(r.category);
-    if (r.status === 'CONFIRMED') x.c += r.qtyMt; else if (r.status === 'OPEN') x.o += r.qtyMt; else x.cl += r.qtyMt;
-  });
-  const catS = [...cat.entries()].sort((a, b) => (b[1].c+b[1].o+b[1].cl) - (a[1].c+a[1].o+a[1].cl)).slice(0, 8);
-  const catMap = new Map();
-  catS.forEach(([k]) => {
-    const pv = cCat.get(k) || { c:0, o:0, cl:0 };
-    catMap.set(`${k}||Confirmed`, pv.c);
-    catMap.set(`${k}||Open`, pv.o);
-    catMap.set(`${k}||Closed`, pv.cl);
-  });
-  setChartVarBadge('varBadge_catStatus', exCurrTot, exPrevTot, compEnabled, ' MT');
-  const cfgCat = {
-    type: 'bar',
-    data: { labels: catS.map(([k]) => k), datasets: [
-      { label:'Confirmed', data: catS.map(([, v]) => +v.c.toFixed(2)), backgroundColor:'#15803D' },
-      { label:'Open', data: catS.map(([, v]) => +v.o.toFixed(2)), backgroundColor:'#D97706' },
-      { label:'Closed', data: catS.map(([, v]) => +v.cl.toFixed(2)), backgroundColor:'#DC2626' }
-    ]},
-    options: { responsive:true, maintainAspectRatio:false, plugins: { legend: { position:'top', labels:{boxWidth:10} } }, scales: { x: { stacked: true }, y: { stacked: true, beginAtZero:true } } }
-  };
-  attachChartVarianceTooltip(cfgCat, compEnabled ? catMap : null, ' MT');
-  mountChart('catStatus', 'chartCategoryStatus', cfgCat);
-
-  const avail = {}, cAvail = {};
-  rows.forEach(r => avail[r.avail] = (avail[r.avail]||0) + 1);
-  cRows.forEach(r => cAvail[r.avail] = (cAvail[r.avail]||0) + 1);
-  setChartVarBadge('varBadge_avail', rows.length, cRows.length, compEnabled, ' rows');
+  // 4. Material Availability by Percentage
+  const availQty = {}, cAvailQty = {};
+  rows.forEach(r => availQty[r.avail] = (availQty[r.avail] || 0) + r.qtyMt);
+  cRows.forEach(r => cAvailQty[r.avail] = (cAvailQty[r.avail] || 0) + r.qtyMt);
+  setChartVarBadge('varBadge_avail', currTot, prevTot, compEnabled);
   const cfgAvail = {
     type: 'pie',
-    data: { labels: Object.keys(avail), datasets: [{ data: Object.values(avail), backgroundColor: ['#1E3A8A','#94A3B8','#B91C1C','#15803D'] }] },
-    options: { responsive:true, maintainAspectRatio:false, plugins: { datalabels: { color:'#fff', formatter: (val, ctx) => { const total = ctx.dataset.data.reduce((a,b)=>a+b,0); return total ? Math.round((val/total)*100)+'%' : '0%'; } } } }
+    data: { labels: Object.keys(availQty), datasets: [{ data: Object.values(availQty).map(v => +v.toFixed(2)), backgroundColor: ['#15803D', '#DC2626', '#1E3A8A', '#94A3B8'] }] },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: {
+        datalabels: {
+          color: '#fff',
+          formatter: (val, ctx) => {
+            const total = ctx.dataset.data.reduce((a, b) => a + b, 0);
+            return total ? Math.round((val / total) * 100) + '%' : '0%';
+          }
+        }
+      }
+    }
   };
   if (compEnabled) {
     cfgAvail.options.plugins.tooltip = {
       callbacks: {
         label: (ctx) => {
           const k = ctx.label;
-          const curr = avail[k] || 0;
-          const prev = cAvail[k] || 0;
+          const curr = availQty[k] || 0;
+          const prev = cAvailQty[k] || 0;
           const diff = curr - prev;
-          return `${k}: ${fmt(curr)} (Comp: ${fmt(prev)} | Var: ${diff >= 0 ? '+' : ''}${fmt(diff)})`;
+          return `${k}: ${fmt(curr, 2)} (Comp: ${fmt(prev, 2)} | Var: ${diff >= 0 ? '+' : ''}${fmt(diff, 2)})`;
         }
       }
     };
   }
   mountChart('avail', 'chartAvailability', cfgAvail);
 
-  const item = new Map(), cItem = new Map();
-  rows.forEach(r => item.set(r.itemName, (item.get(r.itemName)||0) + r.qtyMt));
-  cRows.forEach(r => cItem.set(r.itemName, (cItem.get(r.itemName)||0) + r.qtyMt));
-  const itemS = [...item.entries()].sort((a,b) => b[1]-a[1]).slice(0, 10);
-  const itemMap = new Map(itemS.map(([k]) => [`${k}||Qty (MT)`, cItem.get(k) || 0]));
-  setChartVarBadge('varBadge_item', exCurrTot, exPrevTot, compEnabled, ' MT');
-  const cfgItem = {
-    type: 'bar',
-    data: { labels: itemS.map(([k]) => k), datasets: [{ label:'Qty (MT)', data: itemS.map(([,v]) => +v.toFixed(2)), backgroundColor: '#0F766E' }] },
-    options: { responsive:true, maintainAspectRatio:false, plugins: { legend: { display: false } }, scales: { y: { beginAtZero:true } } }
-  };
-  attachChartVarianceTooltip(cfgItem, compEnabled ? itemMap : null, ' MT');
-  mountChart('item', 'chartItemName', cfgItem);
+  // 5. Category Wise Qty Based on Status
+  buildStatusStackedChart('catStatus', 'chartCategoryStatus', 'varBadge_catStatus', rows, cRows, compEnabled, r => r.category, '#0F766E', 10, false);
 
-  const size = new Map(), cSize = new Map();
-  rows.forEach(r => size.set(r.size, (size.get(r.size)||0) + r.qtyMt));
-  cRows.forEach(r => cSize.set(r.size, (cSize.get(r.size)||0) + r.qtyMt));
-  const sizeS = [...size.entries()].sort((a,b) => b[1]-a[1]).slice(0, 10);
-  const sizeMap = new Map(sizeS.map(([k]) => [`${k}||Qty (MT)`, cSize.get(k) || 0]));
-  setChartVarBadge('varBadge_size', exCurrTot, exPrevTot, compEnabled, ' MT');
-  const cfgSize = {
-    type: 'bar',
-    data: { labels: sizeS.map(([k]) => k), datasets: [{ label:'Qty (MT)', data: sizeS.map(([,v]) => +v.toFixed(2)), backgroundColor: '#4338CA' }] },
-    options: { indexAxis: 'y', responsive:true, maintainAspectRatio:false, plugins: { legend: { display: false } }, scales: { x: { beginAtZero:true } } }
-  };
-  attachChartVarianceTooltip(cfgSize, compEnabled ? sizeMap : null, ' MT');
-  mountChart('size', 'chartSize', cfgSize);
+  // 6. Grade Wise Qty Based on Status
+  buildStatusStackedChart('gradeStatus', 'chartGradeStatus', 'varBadge_gradeStatus', rows, cRows, compEnabled, r => r.grade, '#4338CA', 10, false);
 
-  const cust = new Map(), cCust = new Map();
-  rows.forEach(r => cust.set(r.customer, (cust.get(r.customer)||0) + r.qtyMt));
-  cRows.forEach(r => cCust.set(r.customer, (cCust.get(r.customer)||0) + r.qtyMt));
-  const custS = [...cust.entries()].sort((a,b) => b[1]-a[1]).slice(0, 10);
-  const custMap = new Map(custS.map(([k]) => [`${k}||Qty (MT)`, cCust.get(k) || 0]));
-  setChartVarBadge('varBadge_cust', exCurrTot, exPrevTot, compEnabled, ' MT');
-  const cfgCust = {
-    type: 'bar',
-    data: { labels: custS.map(([k]) => k), datasets: [{ label:'Qty (MT)', data: custS.map(([,v]) => +v.toFixed(2)), backgroundColor: '#0369A1' }] },
-    options: { indexAxis: 'y', responsive:true, maintainAspectRatio:false, plugins: { legend: { display: false } }, scales: { x: { beginAtZero:true } } }
-  };
-  attachChartVarianceTooltip(cfgCust, compEnabled ? custMap : null, ' MT');
-  mountChart('cust', 'chartCustomer', cfgCust);
+  // 7. Thickness Wise Qty Based on Status
+  buildStatusStackedChart('thickStatus', 'chartThicknessStatus', 'varBadge_thickStatus', rows, cRows, compEnabled, r => r.thickness, '#0284C7', 10, false);
 
+  // 8. Width Wise Qty Based on Status
+  buildStatusStackedChart('widthStatus', 'chartWidthStatus', 'varBadge_widthStatus', rows, cRows, compEnabled, r => r.width, '#7C3AED', 10, false);
+
+  // 9. Length Wise Qty Based on Status
+  buildStatusStackedChart('lengthStatus', 'chartLengthStatus', 'varBadge_lengthStatus', rows, cRows, compEnabled, r => r.length, '#0D9488', 10, false);
+
+  // 10. Date of Month on Basis of Qty
   const dayMap = new Map(), cDayMap = new Map();
   rows.forEach(r => {
-      if(!r.date) return;
-      const day = parseInt(r.date.split('-')[2], 10);
-      dayMap.set(day, (dayMap.get(day)||0) + r.qtyMt);
+    if (!r.date) return;
+    const day = parseInt(r.date.split('-')[2], 10);
+    dayMap.set(day, (dayMap.get(day) || 0) + r.qtyMt);
   });
   cRows.forEach(r => {
-      if(!r.date) return;
-      const day = parseInt(r.date.split('-')[2], 10);
-      cDayMap.set(day, (cDayMap.get(day)||0) + r.qtyMt);
+    if (!r.date) return;
+    const day = parseInt(r.date.split('-')[2], 10);
+    cDayMap.set(day, (cDayMap.get(day) || 0) + r.qtyMt);
   });
-  const dayS = [...dayMap.entries()].sort((a,b) => a[0]-b[0]);
-  const dayCompLookup = new Map(dayS.map(([k]) => [`${k}||Qty (MT)`, cDayMap.get(k) || 0]));
-  setChartVarBadge('varBadge_day', exCurrTot, exPrevTot, compEnabled, ' MT');
+  const dayS = [...dayMap.entries()].sort((a, b) => a[0] - b[0]);
+  const dayCompLookup = new Map(dayS.map(([k]) => [`${k}||Qty`, cDayMap.get(k) || 0]));
+  setChartVarBadge('varBadge_day', currTot, prevTot, compEnabled);
   const cfgDay = {
     type: 'line',
-    data: { labels: dayS.map(([k]) => k), datasets: [{ label:'Qty (MT)', data: dayS.map(([,v]) => +v.toFixed(2)), borderColor: '#D97706', backgroundColor: '#D97706', tension: 0.3, fill: false }] },
-    options: { responsive:true, maintainAspectRatio:false, plugins: { legend: { display: false }, datalabels: { align: 'top', anchor: 'end', color: '#fff', formatter: val => val > 50 ? Math.round(val) : '' } }, scales: { y: { beginAtZero:true } } }
+    data: { labels: dayS.map(([k]) => k), datasets: [{ label: 'Qty', data: dayS.map(([, v]) => +v.toFixed(2)), borderColor: '#D97706', backgroundColor: '#D97706', tension: 0.3, fill: false }] },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      plugins: { legend: { display: false }, datalabels: { align: 'top', anchor: 'end', color: '#fff', formatter: val => val > 50 ? Math.round(val) : '' } },
+      scales: { y: { beginAtZero: true } }
+    }
   };
-  attachChartVarianceTooltip(cfgDay, compEnabled ? dayCompLookup : null, ' MT');
+  attachChartVarianceTooltip(cfgDay, compEnabled ? dayCompLookup : null, '');
   mountChart('day', 'chartDayOfMonth', cfgDay);
 
-  const closed = rows.filter(r => r.status === 'CLOSED');
-  const cClosed = cRows.filter(r => r.status === 'CLOSED');
-  const reason = new Map(), cReason = new Map();
-  closed.forEach(r => { const k = `${r.remarks} (${r.avail})`; reason.set(k, (reason.get(k)||0)+1); });
-  cClosed.forEach(r => { const k = `${r.remarks} (${r.avail})`; cReason.set(k, (cReason.get(k)||0)+1); });
-  const topR = [...reason.entries()].sort((a,b) => b[1]-a[1]).slice(0, 8);
-  const reasonMap = new Map(topR.map(([k]) => [`${k}||Count`, cReason.get(k) || 0]));
-  setChartVarBadge('varBadge_reason', closed.length, cClosed.length, compEnabled, ' closed');
-  const cfgReason = {
-    type: 'bar',
-    data: { labels: topR.map(([k]) => k), datasets: [{ label:'Count', data: topR.map(([,v]) => v), backgroundColor: '#B91C1C' }] },
-    options: { indexAxis: 'y', responsive:true, maintainAspectRatio:false, plugins: { legend: { display: false } }, scales: { x: { beginAtZero:true } } }
-  };
-  attachChartVarianceTooltip(cfgReason, compEnabled ? reasonMap : null, '');
-  mountChart('reason', 'chartClosedCause', cfgReason);
-
-  const med = new Map(), cMed = new Map();
+  // 11. Root Cause for Remarks (Qty & count by Remarks)
+  const reasonMap = new Map(), cReasonMap = new Map();
   rows.forEach(r => {
-    if (!med.has(r.through)) med.set(r.through, { total:0, conf:0 });
-    const m = med.get(r.through);
-    m.total += r.qtyMt;
-    if (r.status === 'CONFIRMED') m.conf += r.qtyMt;
+    const k = r.remarks || 'NO REMARKS';
+    reasonMap.set(k, (reasonMap.get(k) || 0) + r.qtyMt);
   });
   cRows.forEach(r => {
-    if (!cMed.has(r.through)) cMed.set(r.through, { total:0, conf:0 });
-    const m = cMed.get(r.through);
-    m.total += r.qtyMt;
-    if (r.status === 'CONFIRMED') m.conf += r.qtyMt;
+    const k = r.remarks || 'NO REMARKS';
+    cReasonMap.set(k, (cReasonMap.get(k) || 0) + r.qtyMt);
   });
-  const medS = [...med.entries()].sort((a,b) => b[1].total - a[1].total);
-  const medMap = new Map();
-  medS.forEach(([k]) => {
-    const pv = cMed.get(k) || { total:0, conf:0 };
-    medMap.set(`${k}||Total Qty`, pv.total);
-    medMap.set(`${k}||Confirmed Qty`, pv.conf);
-  });
-  setChartVarBadge('varBadge_med', exCurrTot, exPrevTot, compEnabled, ' MT');
-  const cfgMed = {
+  const topR = [...reasonMap.entries()].sort((a, b) => b[1] - a[1]).slice(0, 10);
+  const rCompLookup = new Map(topR.map(([k]) => [`${k}||Qty`, cReasonMap.get(k) || 0]));
+  setChartVarBadge('varBadge_reason', currTot, prevTot, compEnabled);
+  const cfgReason = {
     type: 'bar',
-    data: { labels: medS.map(([k]) => k), datasets: [
-      { label:'Total Qty', data: medS.map(([,v]) => +v.total.toFixed(2)), backgroundColor: '#94A3B8' },
-      { label:'Confirmed Qty', data: medS.map(([,v]) => +v.conf.toFixed(2)), backgroundColor: '#15803D' }
-    ]},
-    options: { responsive:true, maintainAspectRatio:false, plugins: { legend: { position: 'top', labels:{boxWidth:10} } }, scales: { y: { beginAtZero:true } } }
+    data: { labels: topR.map(([k]) => k), datasets: [{ label: 'Qty', data: topR.map(([, v]) => +v.toFixed(2)), backgroundColor: '#B91C1C' }] },
+    options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { beginAtZero: true } } }
   };
-  attachChartVarianceTooltip(cfgMed, compEnabled ? medMap : null, ' MT');
-  mountChart('med', 'chartMedium', cfgMed);
+  attachChartVarianceTooltip(cfgReason, compEnabled ? rCompLookup : null, '');
+  mountChart('reason', 'chartRemarksCause', cfgReason);
 }
 
-// =================== RENDER: TABLES (SORTING + PAGINATION + QTY TONNAGE) ===================
+// =================== TABLE SORTING & PAGINATION HELPERS ===================
 const PAGE_SIZE = 100;
 let activeCompState = { enabled: false, cFrom: '', cTo: '', rows: [] };
+
 const tableState = {
   nway: { page: 1, sortKey: 'totalQty', sortDir: 'desc', data: [] },
   ci: { page: 1, sortKey: 'qty', sortDir: 'desc', data: [] },
   execPerf: { page: 1, sortKey: 'qty', sortDir: 'desc', data: [] },
-  execRate: { page: 1, sortKey: 'material', sortDir: 'asc', data: [], execs: [] }
+  execRate: { page: 1, sortKey: 'material', sortDir: 'asc', data: [], execs: [] },
+  enquiryLog: { page: 1, sortKey: 'qty', sortDir: 'desc', data: [] },
+  lostCust: { sortKey: 'days', sortDir: 'desc', data: [] },
+  inactiveCust: { sortKey: 'days', sortDir: 'desc', data: [] },
+  reasonCust: { sortKey: 'qty', sortDir: 'desc', data: [] }
 };
 
 function inlineVarBadge(curr, prev, decimals = 2, suffix = '') {
@@ -1519,43 +1685,184 @@ function updateHeaderSortIndicators(theadId, sortKey, sortDir) {
     const ind = th.querySelector('.sort-ind');
     if (!ind) return;
     if (k === sortKey) {
-      ind.textContent = sortDir === 'asc' ? '▲ Ascending' : '▼ Descending';
-      ind.className = 'sort-ind ml-1 text-[10px] font-bold text-blue-600';
+      ind.textContent = sortDir === 'asc' ? '▲ Asc' : '▼ Desc';
+      ind.className = 'sort-ind ml-1 text-[10px] font-bold text-blue-700';
     } else {
-      ind.textContent = '⇅ Asc/Desc';
+      ind.textContent = '⇅';
       ind.className = 'sort-ind ml-1 text-[10px] font-normal opacity-60';
     }
   });
 }
 
+function triggerCsvDownload(filename, headers, rowsArray) {
+  const csvEsc = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+  const lines = [headers.map(csvEsc).join(',')];
+  rowsArray.forEach(r => lines.push(r.map(csvEsc).join(',')));
+  const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+// =================== CUSTOMER RETENTION & REASON LISTS ===================
+function isMaterialOrRateIssue(row) {
+  const availNo = ['NO', 'NOT AVAILABLE', 'UNAVAILABLE', 'OUT OF STOCK', 'NIL', '0'].includes(String(row.avail || '').toUpperCase().trim());
+  const rem = String(row.remarks || '').toUpperCase();
+  const remIssue = rem.includes('RATE') || rem.includes('PRICE') || rem.includes('HIGH') || rem.includes('NOT AVAIL') || rem.includes('UNAVAIL') || rem.includes('STOCK') || rem.includes('SHORTAGE') || rem.includes('NO MATERIAL');
+  return availNo || remIssue;
+}
+
+function renderRetentionAndReasonTables(rows) {
+  if (!activeRows.length) return;
+  const allD = activeRows.map(r => r.date).filter(Boolean).sort();
+  const refIso = allD[allD.length - 1] || new Date().toISOString().slice(0, 10);
+  const refMs = new Date(refIso + 'T00:00:00').getTime();
+
+  // Group across dataset so days since last confirmed enquiry is accurate even if filtered to a narrow window
+  const custMap = new Map();
+  activeRows.forEach(r => {
+    if (!custMap.has(r.customerKey)) {
+      custMap.set(r.customerKey, { name: r.customer, lastConf: '', lastAny: '', confirmedCount: 0, totalQty: 0, reasons: new Set() });
+    }
+    const c = custMap.get(r.customerKey);
+    if (r.date && (!c.lastAny || r.date > c.lastAny)) c.lastAny = r.date;
+    if (r.status === 'CONFIRMED') {
+      c.confirmedCount += 1;
+      if (r.date && (!c.lastConf || r.date > c.lastConf)) c.lastConf = r.date;
+    }
+  });
+
+  // Restrict qty/reasons to currently filtered rows when applicable, or all rows if unfiltered
+  const activeCustKeysInView = new Set(rows.map(r => r.customerKey));
+  rows.forEach(r => {
+    const c = custMap.get(r.customerKey);
+    if (!c) return;
+    c.viewQty = (c.viewQty || 0) + r.qtyMt;
+    if (r.status !== 'CONFIRMED' && isMaterialOrRateIssue(r)) {
+      const rem = String(r.remarks || '').toUpperCase();
+      if (rem.includes('RATE') || rem.includes('PRICE') || rem.includes('HIGH')) c.reasons.add('Rate Issue');
+      if (String(r.avail || '').toUpperCase().includes('NO') || rem.includes('AVAIL') || rem.includes('STOCK')) c.reasons.add('Material Not Available');
+      if (!c.reasons.size) c.reasons.add(r.remarks);
+    }
+  });
+
+  const lostList = [];
+  const inactiveList = [];
+  const reasonList = [];
+
+  custMap.forEach((c, k) => {
+    if (!activeCustKeysInView.has(k)) return;
+    const basisDate = c.lastConf || c.lastAny;
+    const daysSinceConf = basisDate ? Math.max(0, Math.round((refMs - new Date(basisDate + 'T00:00:00').getTime()) / 86400000)) : 9999;
+    const qtyVal = c.viewQty || 0;
+
+    // Lost: enquiry received, no confirmed item in last 90 days (> 90 days since last confirmed / enquiry)
+    if (daysSinceConf > 90) {
+      lostList.push({ name: c.name, days: daysSinceConf, qty: qtyVal, lastConf: c.lastConf || '-' });
+    }
+    // Inactive: enquiry received, no confirmed item between 30 days to 90 days
+    if (daysSinceConf >= 30 && daysSinceConf <= 90) {
+      inactiveList.push({ name: c.name, days: daysSinceConf, qty: qtyVal, lastConf: c.lastConf || '-' });
+    }
+    // Unconfirmed due to material not available or rate issue in remarks
+    if (c.confirmedCount === 0 && c.reasons.size > 0) {
+      reasonList.push({ name: c.name, reason: [...c.reasons].join(' & '), qty: qtyVal });
+    }
+  });
+
+  tableState.lostCust.data = lostList;
+  tableState.inactiveCust.data = inactiveList;
+  tableState.reasonCust.data = reasonList;
+
+  renderMiniTable('lostCustThead', 'lostCustTbody', 'lostCust', row => `
+    <tr class="hover:bg-rose-50/40">
+      <td class="py-1.5 px-2.5 font-semibold text-slate-900">${esc(row.name)}</td>
+      <td class="py-1.5 px-2.5 text-right font-bold text-rose-700">${fmt(row.days)}d</td>
+      <td class="py-1.5 px-2.5 text-right font-medium">${fmt(row.qty, 2)}</td>
+    </tr>
+  `, 'No lost customers (> 90 days) in selection.');
+
+  renderMiniTable('inactiveCustThead', 'inactiveCustTbody', 'inactiveCust', row => `
+    <tr class="hover:bg-amber-50/40">
+      <td class="py-1.5 px-2.5 font-semibold text-slate-900">${esc(row.name)}</td>
+      <td class="py-1.5 px-2.5 text-right font-bold text-amber-800">${fmt(row.days)}d</td>
+      <td class="py-1.5 px-2.5 text-right font-medium">${fmt(row.qty, 2)}</td>
+    </tr>
+  `, 'No inactive customers (30–90 days) in selection.');
+
+  renderMiniTable('reasonCustThead', 'reasonCustTbody', 'reasonCust', row => `
+    <tr class="hover:bg-slate-50">
+      <td class="py-1.5 px-2.5 font-semibold text-slate-900">${esc(row.name)}</td>
+      <td class="py-1.5 px-2.5 text-slate-700">${esc(row.reason)}</td>
+      <td class="py-1.5 px-2.5 text-right font-bold">${fmt(row.qty, 2)}</td>
+    </tr>
+  `, 'No unconfirmed customers with availability/rate issue in selection.');
+}
+
+function renderMiniTable(theadId, tbodyId, stateKey, rowTemplate, emptyMsg) {
+  const st = tableState[stateKey];
+  const sorted = [...st.data].sort((a, b) => compareVals(a[st.sortKey], b[st.sortKey], st.sortDir));
+  const tbody = document.getElementById(tbodyId);
+  updateHeaderSortIndicators(theadId, st.sortKey, st.sortDir);
+  if (!sorted.length) {
+    tbody.innerHTML = `<tr><td colspan="3" class="py-4 text-center text-slate-400">${esc(emptyMsg)}</td></tr>`;
+    return;
+  }
+  tbody.innerHTML = sorted.map(rowTemplate).join('');
+}
+
+function initMiniTableSorts() {
+  [
+    { theadId: 'lostCustThead', stateKey: 'lostCust', tbodyId: 'lostCustTbody', emptyMsg: 'No lost customers (> 90 days) in selection.', tmpl: row => `<tr class="hover:bg-rose-50/40"><td class="py-1.5 px-2.5 font-semibold text-slate-900">${esc(row.name)}</td><td class="py-1.5 px-2.5 text-right font-bold text-rose-700">${fmt(row.days)}d</td><td class="py-1.5 px-2.5 text-right font-medium">${fmt(row.qty, 2)}</td></tr>` },
+    { theadId: 'inactiveCustThead', stateKey: 'inactiveCust', tbodyId: 'inactiveCustTbody', emptyMsg: 'No inactive customers (30–90 days) in selection.', tmpl: row => `<tr class="hover:bg-amber-50/40"><td class="py-1.5 px-2.5 font-semibold text-slate-900">${esc(row.name)}</td><td class="py-1.5 px-2.5 text-right font-bold text-amber-800">${fmt(row.days)}d</td><td class="py-1.5 px-2.5 text-right font-medium">${fmt(row.qty, 2)}</td></tr>` },
+    { theadId: 'reasonCustThead', stateKey: 'reasonCust', tbodyId: 'reasonCustTbody', emptyMsg: 'No unconfirmed customers with availability/rate issue in selection.', tmpl: row => `<tr class="hover:bg-slate-50"><td class="py-1.5 px-2.5 font-semibold text-slate-900">${esc(row.name)}</td><td class="py-1.5 px-2.5 text-slate-700">${esc(row.reason)}</td><td class="py-1.5 px-2.5 text-right font-bold">${fmt(row.qty, 2)}</td></tr>` }
+  ].forEach(cfg => {
+    document.querySelectorAll(`#${cfg.theadId} th[data-sort]`).forEach(th => {
+      th.addEventListener('click', () => {
+        const k = th.getAttribute('data-sort');
+        const st = tableState[cfg.stateKey];
+        if (st.sortKey === k) st.sortDir = st.sortDir === 'asc' ? 'desc' : 'asc';
+        else { st.sortKey = k; st.sortDir = k === 'qty' || k === 'days' ? 'desc' : 'asc'; }
+        renderMiniTable(cfg.theadId, cfg.tbodyId, cfg.stateKey, cfg.tmpl, cfg.emptyMsg);
+      });
+    });
+  });
+}
+
+// =================== N-WAY BUILDER (UP TO 7 HEADERS, QTY BASIS) ===================
 const NWAY_DIMS = [
-  { key:'customer', label:'Customer' }, { key:'salesExec', label:'Sales Executive' },
-  { key:'category', label:'Category' }, { key:'grade', label:'Grade' }, { key:'itemName', label:'Item Name' },
-  { key:'size', label:'Size' }, { key:'orderId', label:'Order ID' }, { key:'through', label:'Through' },
-  { key:'negotiation', label:'Negotiation' }, { key:'avail', label:'Availability' },
-  { key:'status', label:'Status' }, { key:'date', label:'Date' }
+  { key: 'customer', label: 'CustomerName' },
+  { key: 'salesExec', label: 'SalesExecutive' },
+  { key: 'category', label: 'Category' },
+  { key: 'grade', label: 'Grade' },
+  { key: 'thickness', label: 'Thickness' },
+  { key: 'width', label: 'Width' },
+  { key: 'length', label: 'Length' },
+  { key: 'status', label: 'Status' },
+  { key: 'avail', label: 'MaterialAvailability' },
+  { key: 'through', label: 'Through' },
+  { key: 'date', label: 'Date' }
 ];
 
 function initNWay() {
-  ['nwayDim1','nwayDim2','nwayDim3','nwayDim4','nwayDim5'].forEach((id, idx) => {
-    const el = document.getElementById(id);
-    el.innerHTML = (idx > 0 ? '<option value="">-- None --</option>' : '') + NWAY_DIMS.map(d => `<option value="${d.key}">${d.label}</option>`).join('');
-  });
-  document.getElementById('nwayDim1').value = 'salesExec';
-  document.getElementById('nwayDim2').value = 'category';
-  document.getElementById('nwayDim3').value = 'grade';
-  document.getElementById('nwayDim4').value = 'itemName';
-  document.getElementById('nwayDim5').value = 'size';
+  const defaults = ['customer', 'salesExec', 'category', 'grade', 'width', 'length', ''];
+  for (let i = 1; i <= 7; i++) {
+    const el = document.getElementById(`nwayDim${i}`);
+    el.innerHTML = (i > 1 ? '<option value="">-- None --</option>' : '') + NWAY_DIMS.map(d => `<option value="${d.key}">${d.label}</option>`).join('');
+    if (defaults[i - 1] !== undefined) el.value = defaults[i - 1];
+  }
 }
 
 function getNWayDims() {
-  return [...new Set([
-    document.getElementById('nwayDim1').value,
-    document.getElementById('nwayDim2').value,
-    document.getElementById('nwayDim3').value,
-    document.getElementById('nwayDim4').value,
-    document.getElementById('nwayDim5').value
-  ].filter(Boolean))];
+  const list = [];
+  for (let i = 1; i <= 7; i++) {
+    const v = document.getElementById(`nwayDim${i}`).value;
+    if (v && !list.includes(v)) list.push(v);
+  }
+  return list;
 }
 
 function renderNWayPage() {
@@ -1564,7 +1871,7 @@ function renderNWayPage() {
   const extraCols = activeCompState.enabled ? 1 : 0;
   const tbody = document.getElementById('nwayTbody');
   if (!st.data.length) {
-    tbody.innerHTML = `<tr><td colspan="${dims.length + 6 + extraCols}" class="py-6 text-center text-slate-400">No rows match the filters.</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="${dims.length + 4 + extraCols}" class="py-6 text-center text-slate-400">No rows match the selected filters.</td></tr>`;
     renderPaginationBar('nwayPagination', 'nway', renderNWayPage);
     return;
   }
@@ -1581,13 +1888,11 @@ function renderNWayPage() {
   const pageRows = sorted.slice(start, start + PAGE_SIZE);
 
   tbody.innerHTML = pageRows.map(it => `<tr class="hover:bg-blue-50/60">
-    ${it.tuple.map((v, j) => `<td class="py-2.5 px-3 ${j === 0 ? 'font-semibold text-slate-900' : 'text-slate-700'}">${esc(dims[j] === 'date' ? fmtDateDMY(v) : v)}</td>`).join('')}
-    <td class="py-2.5 px-3 text-right">${fmt(it.orders)}${inlineVarBadge(it.orders, it.compOrders, 0)}</td>
-    <td class="py-2.5 px-3 text-right font-medium">${fmt(it.lines)}${inlineVarBadge(it.lines, it.compLines, 0)}</td>
-    <td class="py-2.5 px-3 text-right font-bold">${fmt(it.totalQty, 2)}${inlineVarBadge(it.totalQty, it.compQty, 2, ' MT')}</td>
-    ${activeCompState.enabled ? `<td class="py-2.5 px-3 text-right font-semibold ${it.varQty >= 0 ? 'text-emerald-700' : 'text-rose-700'}">${it.varQty >= 0 ? '+' : ''}${fmt(it.varQty, 2)} MT<div class="text-[10px]">(${it.varQtyPct >= 0 ? '+' : ''}${it.varQtyPct.toFixed(1)}%)</div></td>` : ''}
-    <td class="py-2.5 px-3 text-right font-semibold text-emerald-700">${fmt(it.confQty, 2)}${inlineVarBadge(it.confQty, it.compConfQty, 2, ' MT')}</td>
-    <td class="py-2.5 px-3 text-right">₹${fmt(it.avgRate)}${inlineVarBadge(it.avgRate, it.compAvgRate, 0, '₹')}</td>
+    ${it.tuple.map((v, j) => `<td class="py-2.5 px-3 ${j === 0 ? 'font-semibold text-slate-900' : 'text-slate-700'}">${esc(dims[j] === 'date' ? fmtDateMDY(v) : v)}</td>`).join('')}
+    <td class="py-2.5 px-3 text-right font-bold">${fmt(it.totalQty, 2)}${inlineVarBadge(it.totalQty, it.compQty, 2)}</td>
+    ${activeCompState.enabled ? `<td class="py-2.5 px-3 text-right font-semibold ${it.varQty >= 0 ? 'text-emerald-700' : 'text-rose-700'}">${it.varQty >= 0 ? '+' : ''}${fmt(it.varQty, 2)}<div class="text-[10px]">(${it.varQtyPct >= 0 ? '+' : ''}${it.varQtyPct.toFixed(1)}%)</div></td>` : ''}
+    <td class="py-2.5 px-3 text-right font-semibold text-emerald-700">${fmt(it.confQty, 2)}${inlineVarBadge(it.confQty, it.compConfQty, 2)}</td>
+    <td class="py-2.5 px-3 text-right">₹${fmt(it.avgRate, 2)}${inlineVarBadge(it.avgRate, it.compAvgRate, 2, '₹')}</td>
     <td class="py-2.5 px-3 text-right font-semibold text-blue-900">${it.convPct.toFixed(1)}%${inlineVarBadge(it.convPct, it.compConvPct, 1, '%')}</td>
   </tr>`).join('');
 
@@ -1608,13 +1913,11 @@ function renderNWay(rows, resetPage = true) {
 
   document.getElementById('nwayThead').innerHTML = `<tr>
     ${labels.map((l, idx) => mkTh(`dim_${idx}`, l)).join('')}
-    ${mkTh('orders', 'Orders', 'text-right')}
-    ${mkTh('lines', 'Lines', 'text-right')}
-    ${mkTh('totalQty', 'QTY MT', 'text-right')}
-    ${activeCompState.enabled ? mkTh('varQty', 'Var MT', 'text-right text-amber-300') : ''}
-    ${mkTh('confQty', 'Conf MT', 'text-right text-emerald-300')}
-    ${mkTh('avgRate', 'Wtd Avg ₹', 'text-right')}
-    ${mkTh('convPct', 'Conv % (Qty)', 'text-right')}
+    ${mkTh('totalQty', 'Qty', 'text-right')}
+    ${activeCompState.enabled ? mkTh('varQty', 'Var Qty', 'text-right text-amber-300') : ''}
+    ${mkTh('confQty', 'ConfirmedQty', 'text-right text-emerald-300')}
+    ${mkTh('avgRate', 'AvgRate', 'text-right')}
+    ${mkTh('convPct', 'Conversion %', 'text-right')}
   </tr>`;
 
   document.querySelectorAll('#nwayThead th[data-sort]').forEach(th => {
@@ -1632,47 +1935,35 @@ function renderNWay(rows, resetPage = true) {
     srcRows.forEach(r => {
       const tuple = dims.map(d => r[d] ?? '-');
       const key = tuple.join('||');
-      if (!groups.has(key)) groups.set(key, { tuple, orders: new Set(), lines: 0, totalQty: 0, confQty: 0, openQty: 0, closedQty: 0, rateEntries: [] });
+      if (!groups.has(key)) groups.set(key, { tuple, totalQty: 0, confQty: 0, rates: [] });
       const g = groups.get(key);
-      g.orders.add(r.orderId);
-      g.lines++;
       g.totalQty += r.qtyMt;
       if (r.status === 'CONFIRMED') g.confQty += r.qtyMt;
-      else if (r.status === 'OPEN') g.openQty += r.qtyMt;
-      else g.closedQty += r.qtyMt;
-      if (r.rate) g.rateEntries.push({ rate: r.rate, qty: r.qtyMt });
+      if (r.rate > 0) g.rates.push(r.rate);
     });
     return groups;
   };
 
-  const nwaySizeVal = document.getElementById('nwaySizeFilter') ? document.getElementById('nwaySizeFilter').value : 'ALL';
-  const filteredNWayRows = nwaySizeVal && nwaySizeVal !== 'ALL' ? rows.filter(r => r.size === nwaySizeVal) : rows;
-  const filteredCompNWayRows = activeCompState.enabled
-    ? (nwaySizeVal && nwaySizeVal !== 'ALL' ? activeCompState.rows.filter(r => r.size === nwaySizeVal) : activeCompState.rows)
-    : [];
-
-  const groups = buildGroups(filteredNWayRows);
-  const compGroups = activeCompState.enabled ? buildGroups(filteredCompNWayRows) : new Map();
+  const groups = buildGroups(rows);
+  const compGroups = activeCompState.enabled ? buildGroups(activeCompState.rows) : new Map();
 
   currentNWayRows = [...groups.entries()].map(([key, g]) => {
     const totalQty = g.totalQty;
     const confQty = g.confQty;
-    const avgRate = calcQtyWeightedRate(g.rateEntries);
+    const avgRate = calcSimpleAvgRate(g.rates);
     const convPct = totalQty > 0 ? (confQty / totalQty) * 100 : 0;
 
     const cg = compGroups.get(key);
-    const compOrders = cg ? cg.orders.size : 0;
-    const compLines = cg ? cg.lines : 0;
     const compQty = cg ? cg.totalQty : 0;
     const compConfQty = cg ? cg.confQty : 0;
-    const compAvgRate = cg ? calcQtyWeightedRate(cg.rateEntries) : 0;
+    const compAvgRate = cg ? calcSimpleAvgRate(cg.rates) : 0;
     const compConvPct = cg && cg.totalQty > 0 ? (cg.confQty / cg.totalQty) * 100 : 0;
     const varQty = totalQty - compQty;
     const varQtyPct = compQty !== 0 ? (varQty / Math.abs(compQty)) * 100 : (totalQty !== 0 ? 100 : 0);
 
     return {
-      tuple: g.tuple, orders: g.orders.size, lines: g.lines, totalQty, confQty, openQty: g.openQty, closedQty: g.closedQty, avgRate, convPct,
-      compOrders, compLines, compQty, compConfQty, compAvgRate, compConvPct, varQty, varQtyPct
+      tuple: g.tuple, totalQty, confQty, avgRate, convPct,
+      compQty, compConfQty, compAvgRate, compConvPct, varQty, varQtyPct
     };
   });
 
@@ -1680,7 +1971,7 @@ function renderNWay(rows, resetPage = true) {
   renderNWayPage();
 }
 
-// =================== CUSTOMER INTELLIGENCE (QTY TONNAGE BASIS) ===================
+// =================== CUSTOMER INTELLIGENCE (WITH INLINE MATERIAL EXPANSION) ===================
 function renderCustomerIntelPage() {
   const st = tableState.ci;
   const tbody = document.getElementById('customerIntelTbody');
@@ -1697,66 +1988,66 @@ function renderCustomerIntelPage() {
   tbody.innerHTML = pageList.map(c => {
     const isExpanded = expandedCustomers.has(c.name);
     const detailRows = c.items.map(it => {
-        const badgeCls = it.status === 'CONFIRMED' ? 'bg-emerald-100 text-emerald-800' : it.status === 'OPEN' ? 'bg-amber-100 text-amber-800' : 'bg-rose-100 text-rose-800';
-        const rateStr = (it.rate !== null && it.rate !== undefined && it.rate > 0) ? `₹${fmt(it.rate)}` : '₹-';
-        const remarksStr = it.remarks && it.remarks !== 'NO REMARKS' ? it.remarks : '-';
-        return `<div class="rounded-lg border border-slate-200/80 bg-white p-2.5 text-xs shadow-2xs flex flex-col gap-1">
-            <div class="flex flex-wrap items-center justify-between gap-1.5">
-                <span class="font-mono text-[11px] font-bold text-blue-900 bg-blue-50 border border-blue-200 px-1.5 py-0.5 rounded">${esc(it.orderId)}</span>
-                <span class="text-[11px] font-medium text-slate-500 tabular-nums">${esc(fmtDateDMY(it.date))}</span>
-                <span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${badgeCls}">${esc(it.status)}</span>
-            </div>
-            <div class="font-medium text-slate-800 break-words">${esc(it.category)} | ${esc(it.grade)} | ${esc(it.itemName)} | ${esc(it.size)}</div>
-            <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-100 tabular-nums">
-                <span class="font-bold text-slate-900">${fmt(it.qtyMt, 2)} MT</span>
-                <span class="font-semibold text-slate-700">Rate: <span class="text-slate-900">${rateStr}</span></span>
-            </div>
-            <div class="text-[11px] text-slate-500 break-words"><span class="font-semibold text-slate-600">Remarks:</span> ${esc(remarksStr)}</div>
-        </div>`;
+      const badgeCls = it.status === 'CONFIRMED' ? 'bg-emerald-100 text-emerald-800' : it.status === 'OPEN' ? 'bg-amber-100 text-amber-800' : 'bg-rose-100 text-rose-800';
+      const rateStr = it.rate > 0 ? `₹${fmt(it.rate, 2)}` : '₹-';
+      return `<div class="rounded-lg border border-slate-200/80 bg-white p-2.5 text-xs shadow-2xs flex flex-col gap-1">
+        <div class="flex flex-wrap items-center justify-between gap-1.5">
+          <span class="font-mono text-[11px] font-bold text-blue-900 bg-blue-50 border border-blue-200 px-1.5 py-0.5 rounded">${esc(it.orderId)}</span>
+          <span class="text-[11px] font-medium text-slate-500 tabular-nums">${esc(fmtDateMDY(it.date))}</span>
+          <span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${badgeCls}">${esc(it.status)}</span>
+        </div>
+        <div class="font-semibold text-slate-800 break-words">${esc(it.category)} | ${esc(it.grade)} | Thick: ${esc(it.thickness)} | W: ${esc(it.width)} | L: ${esc(it.length)}</div>
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-100 tabular-nums">
+          <span class="font-bold text-slate-900">Qty: ${fmt(it.qtyMt, 2)}</span>
+          <span class="font-semibold text-slate-700">Rate: <span class="text-slate-900">${rateStr}</span></span>
+          <span class="text-[11px] text-slate-500">Avail: <b>${esc(it.avail)}</b></span>
+        </div>
+        <div class="text-[11px] text-slate-500 break-words"><span class="font-semibold text-slate-600">Remarks:</span> ${esc(it.remarks)}</div>
+      </div>`;
     }).join('');
 
     return `<tr class="hover:bg-blue-50/50 cursor-pointer ci-row" data-cust="${esc(c.name)}">
-        <td class="py-2.5 px-3 font-semibold text-slate-900 flex items-center gap-2">
-            <span class="text-blue-600 font-bold toggle-icon w-4 text-center text-lg">${isExpanded ? '−' : '+'}</span>
-            ${esc(c.name)}
-        </td>
-        <td class="py-2.5 px-3 text-right font-medium">${fmt(c.orderCount)}${inlineVarBadge(c.orderCount, c.compOrders, 0)}</td>
-        <td class="py-2.5 px-3 text-right text-emerald-700 font-semibold">${fmt(c.confQty, 2)} <span class="text-[10px] font-normal text-slate-500">(${c.pConf}%)</span>${inlineVarBadge(c.confQty, c.compConfQty, 2, ' MT')}</td>
-        <td class="py-2.5 px-3 text-right text-amber-700 font-semibold">${fmt(c.openQty, 2)} <span class="text-[10px] font-normal text-slate-500">(${c.pOpen}%)</span>${inlineVarBadge(c.openQty, c.compOpenQty, 2, ' MT')}</td>
-        <td class="py-2.5 px-3 text-right text-rose-700 font-semibold">${fmt(c.closedQty, 2)} <span class="text-[10px] font-normal text-slate-500">(${c.pClosed}%)</span>${inlineVarBadge(c.closedQty, c.compClosedQty, 2, ' MT')}</td>
-        <td class="py-2.5 px-3 text-right font-bold">${fmt(c.qty, 2)}${inlineVarBadge(c.qty, c.compQty, 2, ' MT')}</td>
-        <td class="py-2.5 px-3 text-xs text-slate-500">${esc(c.topSpec)}</td>
-        <td class="py-2.5 px-3">${esc(fmtDateDMY(c.last))}</td>
-        <td class="py-2.5 px-3 text-right font-semibold ${c.days>30?'text-rose-700':'text-slate-700'}">${fmt(c.days)}d</td>
+      <td class="py-2.5 px-3 font-semibold text-slate-900 flex items-center gap-2">
+        <span class="text-blue-600 font-bold toggle-icon w-4 text-center text-lg">${isExpanded ? '−' : '+'}</span>
+        <span>${esc(c.name)}</span>
+      </td>
+      <td class="py-2.5 px-3 text-right font-bold">${fmt(c.qty, 2)}${inlineVarBadge(c.qty, c.compQty, 2)}</td>
+      <td class="py-2.5 px-3 text-right text-emerald-700 font-semibold">${fmt(c.confQty, 2)}${inlineVarBadge(c.confQty, c.compConfQty, 2)}</td>
+      <td class="py-2.5 px-3 text-right text-amber-700 font-semibold">${fmt(c.openQty, 2)}${inlineVarBadge(c.openQty, c.compOpenQty, 2)}</td>
+      <td class="py-2.5 px-3 text-right text-rose-700 font-semibold">${fmt(c.closedQty, 2)}${inlineVarBadge(c.closedQty, c.compClosedQty, 2)}</td>
+      <td class="py-2.5 px-3 text-xs text-slate-600">${esc(c.topSpec)}</td>
+      <td class="py-2.5 px-3">${esc(fmtDateMDY(c.lastConf))}</td>
+      <td class="py-2.5 px-3 text-right font-semibold ${c.days > 30 ? 'text-rose-700' : 'text-slate-700'}">${fmt(c.days)}d</td>
+      <td class="py-2.5 px-3">${esc(fmtDateMDY(c.lastEnq))}</td>
     </tr>
-    <tr class="bg-slate-50/70 border-l-4 border-blue-500 detail-row ${isExpanded ? '' : 'hidden'}" data-detail="${esc(c.name)}">
-        <td colspan="9" class="py-4 px-6">
-            <div class="text-xs font-bold text-slate-700 mb-2 flex items-center justify-between">
-                <span>Line Item Breakdown</span>
-                <span class="text-slate-500 font-normal">Total ${c.totalLines} items • ${fmt(c.qty, 2)} MT</span>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-1">${detailRows}</div>
-        </td>
+    <tr class="bg-slate-50/80 border-l-4 border-blue-500 detail-row ${isExpanded ? '' : 'hidden'}" data-detail="${esc(c.name)}">
+      <td colspan="9" class="py-4 px-6">
+        <div class="text-xs font-bold text-slate-700 mb-2 flex items-center justify-between">
+          <span>Materials &amp; Related Enquiry Details</span>
+          <span class="text-slate-500 font-normal">${c.items.length} items • Total Qty: ${fmt(c.qty, 2)}</span>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">${detailRows}</div>
+      </td>
     </tr>`;
   }).join('');
 
   tbody.querySelectorAll('.ci-row').forEach(row => {
-      row.addEventListener('click', () => {
-          const cust = row.getAttribute('data-cust');
-          if (expandedCustomers.has(cust)) expandedCustomers.delete(cust);
-          else expandedCustomers.add(cust);
-          
-          const icon = row.querySelector('.toggle-icon');
-          const detailRow = tbody.querySelector(`[data-detail="${CSS.escape(cust)}"]`);
-          
-          if (expandedCustomers.has(cust)) {
-              icon.textContent = '−';
-              if (detailRow) detailRow.classList.remove('hidden');
-          } else {
-              icon.textContent = '+';
-              if (detailRow) detailRow.classList.add('hidden');
-          }
-      });
+    row.addEventListener('click', () => {
+      const cust = row.getAttribute('data-cust');
+      if (expandedCustomers.has(cust)) expandedCustomers.delete(cust);
+      else expandedCustomers.add(cust);
+
+      const icon = row.querySelector('.toggle-icon');
+      const detailRow = tbody.querySelector(`[data-detail="${CSS.escape(cust)}"]`);
+
+      if (expandedCustomers.has(cust)) {
+        icon.textContent = '−';
+        if (detailRow) detailRow.classList.remove('hidden');
+      } else {
+        icon.textContent = '+';
+        if (detailRow) detailRow.classList.add('hidden');
+      }
+    });
   });
 
   renderPaginationBar('ciPagination', 'ci', renderCustomerIntelPage);
@@ -1768,7 +2059,7 @@ function initCustomerIntelSort() {
     th.addEventListener('click', () => {
       const k = th.getAttribute('data-sort');
       if (st.sortKey === k) st.sortDir = st.sortDir === 'asc' ? 'desc' : 'asc';
-      else { st.sortKey = k; st.sortDir = ['name', 'topSpec', 'last'].includes(k) ? 'asc' : 'desc'; }
+      else { st.sortKey = k; st.sortDir = ['name', 'topSpec', 'lastConf', 'lastEnq'].includes(k) ? 'asc' : 'desc'; }
       st.page = 1;
       updateHeaderSortIndicators('customerIntelThead', st.sortKey, st.sortDir);
       renderCustomerIntelPage();
@@ -1780,44 +2071,42 @@ function initCustomerIntelSort() {
 function renderCustomerIntel(rows) {
   if (!activeRows.length) return;
   const allD = activeRows.map(r => r.date).filter(Boolean).sort();
-  document.getElementById('refDateSpan').textContent = fmtDateDMY(allD[allD.length - 1] || '-');
+  document.getElementById('refDateSpan').textContent = fmtDateMDY(allD[allD.length - 1] || '-');
 
   const onlyInactive = document.getElementById('filterInactive30').checked;
   const ciStatus = document.getElementById('ciStatusFilter').value;
 
   let ciRows = rows;
   if (ciStatus !== 'ALL') {
-      ciRows = ciRows.filter(r => r.status === ciStatus);
+    ciRows = ciRows.filter(r => r.status === ciStatus);
   }
 
   const g = new Map();
-
   ciRows.forEach(r => {
     if (onlyInactive && !r.inactiveOver30Days) return;
-    if (!g.has(r.customerKey)) g.set(r.customerKey, { 
-        name: r.customer, orders: new Set(), c:0, o:0, cl:0, confQty:0, openQty:0, closedQty:0, qty:0, 
-        last: r.lastConfirmedDate || '-', days: r.daysSinceLastConfirmed, 
+    if (!g.has(r.customerKey)) {
+      g.set(r.customerKey, {
+        name: r.customer, confQty: 0, openQty: 0, closedQty: 0, qty: 0,
+        lastConf: r.lastConfirmedDate || '-', lastEnq: r.lastAnyDate || '-', days: r.daysInactive,
         specs: new Map(), items: []
-    });
-    
+      });
+    }
     const c = g.get(r.customerKey);
-    c.orders.add(r.orderId);
-    if (r.status === 'CONFIRMED') { c.c++; c.confQty += r.qtyMt; }
-    else if (r.status === 'OPEN') { c.o++; c.openQty += r.qtyMt; }
-    else { c.cl++; c.closedQty += r.qtyMt; }
+    if (r.status === 'CONFIRMED') c.confQty += r.qtyMt;
+    else if (r.status === 'OPEN') c.openQty += r.qtyMt;
+    else c.closedQty += r.qtyMt;
     c.qty += r.qtyMt;
-    
-    const spec = `${r.category} | ${r.grade} | ${r.itemName} | ${r.size}`;
-    c.specs.set(spec, (c.specs.get(spec)||0) + r.qtyMt);
+
+    const spec = `${r.category} | ${r.grade} | ${r.thickness} | ${r.width}x${r.length}`;
+    c.specs.set(spec, (c.specs.get(spec) || 0) + r.qtyMt);
     c.items.push(r);
   });
 
   const compCustMap = new Map();
   if (activeCompState.enabled) {
     activeCompState.rows.forEach(r => {
-      if (!compCustMap.has(r.customerKey)) compCustMap.set(r.customerKey, { orders: new Set(), confQty:0, openQty:0, closedQty:0, qty:0 });
+      if (!compCustMap.has(r.customerKey)) compCustMap.set(r.customerKey, { confQty: 0, openQty: 0, closedQty: 0, qty: 0 });
       const cc = compCustMap.get(r.customerKey);
-      cc.orders.add(r.orderId);
       if (r.status === 'CONFIRMED') cc.confQty += r.qtyMt;
       else if (r.status === 'OPEN') cc.openQty += r.qtyMt;
       else cc.closedQty += r.qtyMt;
@@ -1825,18 +2114,13 @@ function renderCustomerIntel(rows) {
     });
   }
 
-  const list = [...g.entries()].map(([ckey, c]) => {
+  tableState.ci.data = [...g.entries()].map(([ckey, c]) => {
     let topSpec = '-', maxQ = -1;
-    c.specs.forEach((q, s) => { if(q > maxQ) { maxQ = q; topSpec = s; }});
-    const totalLines = c.c + c.o + c.cl;
-    // Percentage shares based strictly on Qty Tonnage (MT)
-    const pConf = c.qty > 0 ? Math.round((c.confQty / c.qty) * 100) : 0;
-    const pOpen = c.qty > 0 ? Math.round((c.openQty / c.qty) * 100) : 0;
-    const pClosed = c.qty > 0 ? Math.round((c.closedQty / c.qty) * 100) : 0;
+    c.specs.forEach((q, s) => { if (q > maxQ) { maxQ = q; topSpec = s; } });
     const cc = compCustMap.get(ckey);
     return {
-      ...c, orderCount: c.orders.size, topSpec, pConf, pOpen, pClosed, totalLines,
-      compOrders: cc ? cc.orders.size : 0,
+      ...c,
+      topSpec,
       compConfQty: cc ? cc.confQty : 0,
       compOpenQty: cc ? cc.openQty : 0,
       compClosedQty: cc ? cc.closedQty : 0,
@@ -1844,18 +2128,17 @@ function renderCustomerIntel(rows) {
     };
   });
 
-  tableState.ci.data = list;
   tableState.ci.page = 1;
   updateHeaderSortIndicators('customerIntelThead', tableState.ci.sortKey, tableState.ci.sortDir);
   renderCustomerIntelPage();
 }
 
-// =================== SALES EXECUTIVE PERFORMANCE (QTY TONNAGE BASIS) ===================
+// =================== SALES EXECUTIVE PERFORMANCE & RATE COMPARISON ===================
 function renderExecPerfPage() {
   const st = tableState.execPerf;
   const tb = document.getElementById('execPerfTbody');
   if (!st.data.length) {
-    tb.innerHTML = `<tr><td colspan="10" class="py-6 text-center text-slate-400">No executive data.</td></tr>`;
+    tb.innerHTML = `<tr><td colspan="7" class="py-6 text-center text-slate-400">No executive data.</td></tr>`;
     renderPaginationBar('execPerfPagination', 'execPerf', renderExecPerfPage);
     return;
   }
@@ -1865,15 +2148,12 @@ function renderExecPerfPage() {
 
   tb.innerHTML = pageRows.map(e => `<tr class="hover:bg-slate-50">
     <td class="py-2.5 px-3 font-semibold text-slate-900">${esc(e.name)}</td>
-    <td class="py-2.5 px-3 text-right font-medium">${fmt(e.lines)}${inlineVarBadge(e.lines, e.compLines, 0)}</td>
-    <td class="py-2.5 px-3 text-right">${fmt(e.orderCount)}${inlineVarBadge(e.orderCount, e.compOrders, 0)}</td>
-    <td class="py-2.5 px-3 text-right text-emerald-700 font-semibold">${fmt(e.confQty, 2)} <span class="text-[10px] font-normal text-slate-500">(${e.pConf}%)</span>${inlineVarBadge(e.confQty, e.compConfQty, 2, ' MT')}</td>
-    <td class="py-2.5 px-3 text-right text-amber-700 font-semibold">${fmt(e.openQty, 2)} <span class="text-[10px] font-normal text-slate-500">(${e.pOpen}%)</span>${inlineVarBadge(e.openQty, e.compOpenQty, 2, ' MT')}</td>
-    <td class="py-2.5 px-3 text-right text-rose-700 font-semibold">${fmt(e.closedQty, 2)} <span class="text-[10px] font-normal text-slate-500">(${e.pClosed}%)</span>${inlineVarBadge(e.closedQty, e.compClosedQty, 2, ' MT')}</td>
+    <td class="py-2.5 px-3 text-right font-bold">${fmt(e.qty, 2)}${inlineVarBadge(e.qty, e.compQty, 2)}</td>
+    <td class="py-2.5 px-3 text-right text-emerald-700 font-semibold">${fmt(e.confQty, 2)}${inlineVarBadge(e.confQty, e.compConfQty, 2)}</td>
+    <td class="py-2.5 px-3 text-right text-amber-700 font-semibold">${fmt(e.openQty, 2)}${inlineVarBadge(e.openQty, e.compOpenQty, 2)}</td>
+    <td class="py-2.5 px-3 text-right text-rose-700 font-semibold">${fmt(e.closedQty, 2)}${inlineVarBadge(e.closedQty, e.compClosedQty, 2)}</td>
     <td class="py-2.5 px-3 text-right font-semibold text-blue-900">${e.conv.toFixed(1)}%${inlineVarBadge(e.conv, e.compConv, 1, '%')}</td>
-    <td class="py-2.5 px-3 text-right font-bold">${fmt(e.qty, 2)}${inlineVarBadge(e.qty, e.compQty, 2, ' MT')}</td>
-    <td class="py-2.5 px-3 text-right text-xs">${e.replyMean.toFixed(1)}±${e.replyStd.toFixed(1)}</td>
-    <td class="py-2.5 px-3 text-xs text-slate-500">${esc(e.topSpec)}</td>
+    <td class="py-2.5 px-3 text-xs text-slate-600">${esc(e.topSpec)}</td>
   </tr>`).join('');
 
   renderPaginationBar('execPerfPagination', 'execPerf', renderExecPerfPage);
@@ -1899,11 +2179,11 @@ function renderExecRatePage() {
       const pVal = row.compRatesByExec ? row.compRatesByExec[x] : null;
       if (val === undefined || val === null) {
         if (activeCompState.enabled && pVal !== undefined && pVal !== null) {
-          return `<td class="py-2 px-3 text-right text-slate-400">-<div class="text-[10px]">Comp: ₹${fmt(pVal)}</div></td>`;
+          return `<td class="py-2 px-3 text-right text-slate-400">-<div class="text-[10px]">Comp: ₹${fmt(pVal, 2)}</div></td>`;
         }
         return '<td class="py-2 px-3 text-right text-slate-300">-</td>';
       }
-      return `<td class="py-2 px-3 text-right font-semibold text-slate-800">₹${fmt(val)}${pVal !== undefined && pVal !== null ? inlineVarBadge(val, pVal, 0, '₹') : ''}</td>`;
+      return `<td class="py-2 px-3 text-right font-semibold text-slate-800">₹${fmt(val, 2)}${pVal !== undefined && pVal !== null ? inlineVarBadge(val, pVal, 2, '₹') : ''}</td>`;
     }).join('')}
   </tr>`).join('');
 
@@ -1928,76 +2208,67 @@ function initExecPerfSort() {
 function renderExecPerf(rows) {
   const g = new Map();
   rows.forEach(r => {
-    if (!g.has(r.salesExec)) g.set(r.salesExec, { name:r.salesExec, lines:0, orders:new Set(), c:0, o:0, cl:0, qty:0, confQty:0, openQty:0, closedQty:0, rates:[], replies:[], specs:new Map() });
+    if (!g.has(r.salesExec)) {
+      g.set(r.salesExec, { name: r.salesExec, qty: 0, confQty: 0, openQty: 0, closedQty: 0, specs: new Map() });
+    }
     const e = g.get(r.salesExec);
-    e.lines++; e.orders.add(r.orderId);
-    if (r.status === 'CONFIRMED') { e.c++; e.confQty += r.qtyMt; }
-    else if (r.status === 'OPEN') { e.o++; e.openQty += r.qtyMt; }
-    else { e.cl++; e.closedQty += r.qtyMt; }
     e.qty += r.qtyMt;
-    if (r.rate) e.rates.push({ rate: r.rate, qty: r.qtyMt });
-    if (r.replyMins !== null) e.replies.push(r.replyMins);
-    const spec = `${r.category} | ${r.grade} | ${r.itemName} | ${r.size}`;
-    // Top Spec ranked by Qty Tonnage (MT)
-    e.specs.set(spec, (e.specs.get(spec)||0) + r.qtyMt);
+    if (r.status === 'CONFIRMED') e.confQty += r.qtyMt;
+    else if (r.status === 'OPEN') e.openQty += r.qtyMt;
+    else e.closedQty += r.qtyMt;
+
+    const spec = `${r.category} | ${r.grade} | ${r.thickness} | ${r.width}x${r.length}`;
+    e.specs.set(spec, (e.specs.get(spec) || 0) + r.qtyMt);
   });
 
   const compExecMap = new Map();
   if (activeCompState.enabled) {
     activeCompState.rows.forEach(r => {
-      if (!compExecMap.has(r.salesExec)) compExecMap.set(r.salesExec, { lines:0, orders:new Set(), qty:0, confQty:0, openQty:0, closedQty:0 });
+      if (!compExecMap.has(r.salesExec)) compExecMap.set(r.salesExec, { qty: 0, confQty: 0, openQty: 0, closedQty: 0 });
       const ce = compExecMap.get(r.salesExec);
-      ce.lines++; ce.orders.add(r.orderId);
+      ce.qty += r.qtyMt;
       if (r.status === 'CONFIRMED') ce.confQty += r.qtyMt;
       else if (r.status === 'OPEN') ce.openQty += r.qtyMt;
       else ce.closedQty += r.qtyMt;
-      ce.qty += r.qtyMt;
     });
   }
 
-  const list = [...g.values()].map(e => {
-    const rM = e.replies.length ? e.replies.reduce((a, b) => a + b, 0) / e.replies.length : 0;
-    const rV = e.replies.length > 1 ? e.replies.reduce((s, v) => s + (v - rM) ** 2, 0) / e.replies.length : 0;
+  tableState.execPerf.data = [...g.values()].map(e => {
     let topSpec = '-', maxQtySpec = -1;
     e.specs.forEach((q, s) => { if (q > maxQtySpec) { maxQtySpec = q; topSpec = s; } });
     const ce = compExecMap.get(e.name);
-    const compLines = ce ? ce.lines : 0;
-    const compOrders = ce ? ce.orders.size : 0;
+    const compQty = ce ? ce.qty : 0;
     const compConfQty = ce ? ce.confQty : 0;
     const compOpenQty = ce ? ce.openQty : 0;
     const compClosedQty = ce ? ce.closedQty : 0;
-    const compQty = ce ? ce.qty : 0;
     const compConv = compQty > 0 ? (compConfQty / compQty) * 100 : 0;
 
-    const pConf = e.qty > 0 ? Math.round((e.confQty / e.qty) * 100) : 0;
-    const pOpen = e.qty > 0 ? Math.round((e.openQty / e.qty) * 100) : 0;
-    const pClosed = e.qty > 0 ? Math.round((e.closedQty / e.qty) * 100) : 0;
-
     return {
-      name: e.name, lines: e.lines, orderCount: e.orders.size,
-      confQty: e.confQty, openQty: e.openQty, closedQty: e.closedQty,
-      pConf, pOpen, pClosed,
+      name: e.name,
+      qty: e.qty,
+      confQty: e.confQty,
+      openQty: e.openQty,
+      closedQty: e.closedQty,
       conv: e.qty > 0 ? (e.confQty / e.qty) * 100 : 0,
-      qty: e.qty, replyMean: rM, replyStd: Math.sqrt(rV), topSpec,
-      compLines, compOrders, compConfQty, compOpenQty, compClosedQty, compQty, compConv
+      topSpec,
+      compQty, compConfQty, compOpenQty, compClosedQty, compConv
     };
   });
 
-  tableState.execPerf.data = list;
   tableState.execPerf.page = 1;
   updateHeaderSortIndicators('execPerfThead', tableState.execPerf.sortKey, tableState.execPerf.sortDir);
   renderExecPerfPage();
 
-  // Same Material Rate Comparison (Qty-Weighted Average Rate)
+  // Same Material Rate Comparison (Average Rate per Material across Sales Executives)
   const execs = [...new Set(rows.map(r => r.salesExec))].sort();
   const mm = new Map();
   rows.forEach(r => {
-    if (!r.rate) return;
-    const k = `${r.category} | ${r.grade} | ${r.itemName} | ${r.size}`;
+    if (!r.rate || r.rate <= 0) return;
+    const k = `${r.category} | ${r.grade} | ${r.thickness} | ${r.width}x${r.length}`;
     if (!mm.has(k)) mm.set(k, new Map());
     const em = mm.get(k);
     if (!em.has(r.salesExec)) em.set(r.salesExec, []);
-    em.get(r.salesExec).push({ rate: r.rate, qty: r.qtyMt });
+    em.get(r.salesExec).push(r.rate);
   });
 
   const rSt = tableState.execRate;
@@ -2008,14 +2279,14 @@ function renderExecPerf(rows) {
     return `<th class="py-2.5 px-3 cursor-pointer select-none hover:bg-slate-700 ${extraCls}" data-sort="${esc(key)}">${esc(label)} <span class="ml-1 text-[10px] ${active ? 'text-amber-300 font-bold' : 'text-slate-300'}">${indText}</span></th>`;
   };
 
-  document.getElementById('execRateThead').innerHTML = `<tr>${mkRateTh('material', 'Material')}${execs.map(x => mkRateTh(`exec_${x}`, x, 'text-right')).join('')}</tr>`;
+  document.getElementById('execRateThead').innerHTML = `<tr>${mkRateTh('material', 'MaterialName')}${execs.map(x => mkRateTh(`exec_${x}`, x, 'text-right')).join('')}</tr>`;
   document.querySelectorAll('#execRateThead th[data-sort]').forEach(th => {
     th.addEventListener('click', () => {
       const k = th.getAttribute('data-sort');
       if (rSt.sortKey === k) rSt.sortDir = rSt.sortDir === 'asc' ? 'desc' : 'asc';
       else { rSt.sortKey = k; rSt.sortDir = k === 'material' ? 'asc' : 'desc'; }
       rSt.page = 1;
-      document.getElementById('execRateThead').innerHTML = `<tr>${mkRateTh('material', 'Material')}${execs.map(x => mkRateTh(`exec_${x}`, x, 'text-right')).join('')}</tr>`;
+      document.getElementById('execRateThead').innerHTML = `<tr>${mkRateTh('material', 'MaterialName')}${execs.map(x => mkRateTh(`exec_${x}`, x, 'text-right')).join('')}</tr>`;
       renderExecRatePage();
     });
   });
@@ -2023,12 +2294,12 @@ function renderExecPerf(rows) {
   const cMm = new Map();
   if (activeCompState.enabled) {
     activeCompState.rows.forEach(r => {
-      if (!r.rate) return;
-      const k = `${r.category} | ${r.grade} | ${r.itemName} | ${r.size}`;
+      if (!r.rate || r.rate <= 0) return;
+      const k = `${r.category} | ${r.grade} | ${r.thickness} | ${r.width}x${r.length}`;
       if (!cMm.has(k)) cMm.set(k, new Map());
       const em = cMm.get(k);
       if (!em.has(r.salesExec)) em.set(r.salesExec, []);
-      em.get(r.salesExec).push({ rate: r.rate, qty: r.qtyMt });
+      em.get(r.salesExec).push(r.rate);
     });
   }
 
@@ -2040,18 +2311,14 @@ function renderExecPerf(rows) {
     execs.forEach(x => {
       const arr = em.get(x);
       if (arr && arr.length) {
-        const wAvg = calcQtyWeightedRate(arr);
-        ratesByExec[x] = wAvg;
-        rowObj[`exec_${x}`] = wAvg;
+        const avg = calcSimpleAvgRate(arr);
+        ratesByExec[x] = avg;
+        rowObj[`exec_${x}`] = avg;
       } else {
         rowObj[`exec_${x}`] = null;
       }
       const cArr = cEm ? cEm.get(x) : null;
-      if (cArr && cArr.length) {
-        compRatesByExec[x] = calcQtyWeightedRate(cArr);
-      } else {
-        compRatesByExec[x] = null;
-      }
+      compRatesByExec[x] = (cArr && cArr.length) ? calcSimpleAvgRate(cArr) : null;
     });
     return rowObj;
   });
@@ -2059,17 +2326,77 @@ function renderExecPerf(rows) {
   renderExecRatePage();
 }
 
-// =================== INIT ===================
+// =================== ENQUIRY LINE ITEMS TABLE ===================
+function renderEnquiryLogPage() {
+  const st = tableState.enquiryLog;
+  const tbody = document.getElementById('enquiryLogTbody');
+  if (!st.data.length) {
+    tbody.innerHTML = `<tr><td colspan="12" class="py-6 text-center text-slate-400">No line items match the filters.</td></tr>`;
+    renderPaginationBar('enquiryLogPagination', 'enquiryLog', renderEnquiryLogPage);
+    return;
+  }
+
+  const sorted = [...st.data].sort((a, b) => compareVals(a[st.sortKey], b[st.sortKey], st.sortDir));
+  const start = (st.page - 1) * PAGE_SIZE;
+  const pageRows = sorted.slice(start, start + PAGE_SIZE);
+
+  tbody.innerHTML = pageRows.map(r => {
+    const badgeCls = r.status === 'CONFIRMED' ? 'bg-emerald-100 text-emerald-800' : r.status === 'OPEN' ? 'bg-amber-100 text-amber-800' : 'bg-rose-100 text-rose-800';
+    return `<tr class="hover:bg-slate-50">
+      <td class="py-2 px-2.5 whitespace-nowrap">${esc(fmtDateMDY(r.date))}</td>
+      <td class="py-2 px-2.5 font-semibold text-slate-900">${esc(r.customer)}</td>
+      <td class="py-2 px-2.5">${esc(r.salesExec)}</td>
+      <td class="py-2 px-2.5">${esc(r.category)}</td>
+      <td class="py-2 px-2.5">${esc(r.grade)}</td>
+      <td class="py-2 px-2.5">${esc(r.thickness)}</td>
+      <td class="py-2 px-2.5">${esc(r.width)}</td>
+      <td class="py-2 px-2.5">${esc(r.length)}</td>
+      <td class="py-2 px-2.5 text-right">${r.rate > 0 ? '₹' + fmt(r.rate, 2) : '-'}</td>
+      <td class="py-2 px-2.5 max-w-[220px] truncate" title="${esc(r.remarks)}">${esc(r.remarks)}</td>
+      <td class="py-2 px-2.5 text-right font-bold">${fmt(r.qtyMt, 2)}</td>
+      <td class="py-2 px-2.5"><span class="px-1.5 py-0.5 rounded text-[10px] font-bold ${badgeCls}">${esc(r.rawStatus || r.status)}</span></td>
+    </tr>`;
+  }).join('');
+
+  renderPaginationBar('enquiryLogPagination', 'enquiryLog', renderEnquiryLogPage);
+}
+
+function initEnquiryLogSort() {
+  const st = tableState.enquiryLog;
+  document.querySelectorAll('#enquiryLogThead th[data-sort]').forEach(th => {
+    th.addEventListener('click', () => {
+      const k = th.getAttribute('data-sort');
+      if (st.sortKey === k) st.sortDir = st.sortDir === 'asc' ? 'desc' : 'asc';
+      else { st.sortKey = k; st.sortDir = ['rate', 'qty'].includes(k) ? 'desc' : 'asc'; }
+      st.page = 1;
+      updateHeaderSortIndicators('enquiryLogThead', st.sortKey, st.sortDir);
+      renderEnquiryLogPage();
+    });
+  });
+  updateHeaderSortIndicators('enquiryLogThead', st.sortKey, st.sortDir);
+}
+
+function renderEnquiryLog(rows) {
+  tableState.enquiryLog.data = rows.map(r => ({ ...r, qty: r.qtyMt }));
+  tableState.enquiryLog.page = 1;
+  updateHeaderSortIndicators('enquiryLogThead', tableState.enquiryLog.sortKey, tableState.enquiryLog.sortDir);
+  renderEnquiryLogPage();
+}
+
+// =================== MASTER RENDER & EVENT WIRING ===================
 function renderAll() {
   if (!activeRows.length) return;
   const rows = getFilteredRows();
   const compState = getComparisonState();
   activeCompState = compState;
+
   renderKPIs(rows, compState);
   renderCharts(rows, compState);
+  renderRetentionAndReasonTables(rows);
   renderNWay(rows);
   renderCustomerIntel(rows);
   renderExecPerf(rows);
+  renderEnquiryLog(rows);
 }
 
 document.getElementById('syncSheetBtn').addEventListener('click', () => loadFromGoogleSheet(true));
@@ -2078,7 +2405,9 @@ document.getElementById('exportPdfBtn').addEventListener('click', () => window.p
 document.getElementById('closeBannerBtn').addEventListener('click', hideBanner);
 document.getElementById('fileInput').addEventListener('change', e => { handleFileUpload(e.target.files[0]); e.target.value = ''; });
 
-document.getElementById('filterCompare').addEventListener('change', () => {
+document.getElementById('compareToggleBtn').addEventListener('click', () => {
+  const cb = document.getElementById('filterCompare');
+  cb.checked = !cb.checked;
   syncComparePanelVisibility(true);
   renderAll();
 });
@@ -2087,11 +2416,10 @@ document.getElementById('filterCompare').addEventListener('change', () => {
   bindDualDateInput(id, renderAll);
 });
 
-document.getElementById('filterCustomer').addEventListener('input', renderAll);
 document.getElementById('filterInactive30').addEventListener('change', renderAll);
 document.getElementById('ciStatusFilter').addEventListener('change', renderAll);
 
-['filterDateFrom','filterDateTo'].forEach(id => {
+['filterDateFrom', 'filterDateTo'].forEach(id => {
   bindDualDateInput(id, () => {
     if (document.getElementById('filterCompare').checked) {
       syncComparePanelVisibility(false);
@@ -2100,70 +2428,96 @@ document.getElementById('ciStatusFilter').addEventListener('change', renderAll);
   });
 });
 
-['nwayDim1','nwayDim2','nwayDim3','nwayDim4','nwayDim5','nwaySizeFilter'].forEach(id => {
-  document.getElementById(id).addEventListener('change', () => renderNWay(getFilteredRows()));
-});
+for (let i = 1; i <= 7; i++) {
+  document.getElementById(`nwayDim${i}`).addEventListener('change', () => renderNWay(getFilteredRows()));
+}
 
 document.getElementById('toggleFiltersBtn').addEventListener('click', () => {
-  const g = document.getElementById('filterGrid'); const isHidden = g.classList.contains('hidden');
-  g.classList.toggle('hidden', !isHidden); document.getElementById('toggleFiltersLabel').textContent = isHidden ? 'Hide Filters' : 'Show Filters';
+  const g = document.getElementById('filterGrid');
+  const isHidden = g.classList.contains('hidden');
+  g.classList.toggle('hidden', !isHidden);
+  document.getElementById('toggleFiltersLabel').textContent = isHidden ? 'Hide Filters' : 'Show Filters';
+});
+
+// Individual CSV Export Buttons for Every Table
+const dateStamp = () => fmtDateMDY(new Date().toISOString().slice(0, 10)).replace(/\//g, '-');
+
+document.getElementById('downloadLostCsvBtn').addEventListener('click', () => {
+  const sorted = [...tableState.lostCust.data].sort((a, b) => compareVals(a[tableState.lostCust.sortKey], b[tableState.lostCust.sortKey], tableState.lostCust.sortDir));
+  triggerCsvDownload(`Ironmart_Lost_Customers_90d_${dateStamp()}.csv`, ['CustomerName', 'DaysSinceConfirmed', 'LastConfirmedDate', 'Qty'], sorted.map(r => [r.name, r.days, fmtDateMDY(r.lastConf), r.qty.toFixed(2)]));
+});
+
+document.getElementById('downloadInactiveCsvBtn').addEventListener('click', () => {
+  const sorted = [...tableState.inactiveCust.data].sort((a, b) => compareVals(a[tableState.inactiveCust.sortKey], b[tableState.inactiveCust.sortKey], tableState.inactiveCust.sortDir));
+  triggerCsvDownload(`Ironmart_Inactive_Customers_30_90d_${dateStamp()}.csv`, ['CustomerName', 'DaysSinceConfirmed', 'LastConfirmedDate', 'Qty'], sorted.map(r => [r.name, r.days, fmtDateMDY(r.lastConf), r.qty.toFixed(2)]));
+});
+
+document.getElementById('downloadReasonCustCsvBtn').addEventListener('click', () => {
+  const sorted = [...tableState.reasonCust.data].sort((a, b) => compareVals(a[tableState.reasonCust.sortKey], b[tableState.reasonCust.sortKey], tableState.reasonCust.sortDir));
+  triggerCsvDownload(`Ironmart_Unconfirmed_Availability_Rate_Issue_${dateStamp()}.csv`, ['CustomerName', 'Reason', 'Qty'], sorted.map(r => [r.name, r.reason, r.qty.toFixed(2)]));
 });
 
 document.getElementById('downloadNWayCsvBtn').addEventListener('click', () => {
-  if (!currentNWayRows.length) return;
+  const st = tableState.nway;
+  if (!st.data.length) return;
   const dims = getNWayDims();
-  const headers = [...dims.map(k => (NWAY_DIMS.find(d => d.key === k) || { label: k }).label), 'Orders','Lines','QTY_MT','Confirmed_MT','Open_MT','Closed_MT','Wtd_Avg_Rate','Conv_Pct_Qty'];
-  const lines = [headers.join(',')];
-  currentNWayRows.forEach(it => {
-    const tupleFormatted = it.tuple.map((v, idx) => dims[idx] === 'date' ? fmtDateDMY(v) : v);
-    lines.push([...tupleFormatted.map(v => `"${String(v).replace(/"/g,'""')}"`), it.orders, it.lines, it.totalQty.toFixed(2), it.confQty.toFixed(2), it.openQty.toFixed(2), it.closedQty.toFixed(2), it.avgRate.toFixed(2), it.convPct.toFixed(2)].join(','));
+  const sorted = [...st.data].sort((a, b) => {
+    if (st.sortKey.startsWith('dim_')) return compareVals(a.tuple[parseInt(st.sortKey.split('_')[1], 10)], b.tuple[parseInt(st.sortKey.split('_')[1], 10)], st.sortDir);
+    return compareVals(a[st.sortKey], b[st.sortKey], st.sortDir);
   });
-  const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' }); const url = URL.createObjectURL(blob);
-  const a = document.createElement('a'); a.href = url; a.download = `Ironmart_NWay_${fmtDateDMY(new Date().toISOString().slice(0,10)).replace(/\//g,'-')}.csv`; a.click(); URL.revokeObjectURL(url);
+  const headers = [...dims.map(k => (NWAY_DIMS.find(d => d.key === k) || { label: k }).label), 'Qty', 'ConfirmedQty', 'AvgRate', 'ConversionPct'];
+  const rowsOut = sorted.map(it => [
+    ...it.tuple.map((v, idx) => dims[idx] === 'date' ? fmtDateMDY(v) : v),
+    it.totalQty.toFixed(2), it.confQty.toFixed(2), it.avgRate.toFixed(2), it.convPct.toFixed(2)
+  ]);
+  triggerCsvDownload(`Ironmart_NWay_${dateStamp()}.csv`, headers, rowsOut);
 });
 
 document.getElementById('downloadCiCsvBtn').addEventListener('click', () => {
   const st = tableState.ci;
-  if (!st.data || !st.data.length) return;
+  if (!st.data.length) return;
   const sorted = [...st.data].sort((a, b) => compareVals(a[st.sortKey], b[st.sortKey], st.sortDir));
-  const headers = [
-    'Customer_Name', 'Orders', 'Total_Lines', 'Confirmed_MT', 'Confirmed_Pct_Qty',
-    'Open_MT', 'Open_Pct_Qty', 'Closed_MT', 'Closed_Pct_Qty', 'QTY_MT',
-    'Top_Spec', 'Last_Confirmed_Date', 'Inactive_Days'
-  ];
-  const csvEsc = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
-  const lines = [headers.join(',')];
-  sorted.forEach(c => {
-    lines.push([
-      csvEsc(c.name),
-      c.orderCount,
-      c.totalLines,
-      c.confQty.toFixed(2),
-      c.pConf,
-      c.openQty.toFixed(2),
-      c.pOpen,
-      c.closedQty.toFixed(2),
-      c.pClosed,
-      c.qty.toFixed(2),
-      csvEsc(c.topSpec),
-      csvEsc(fmtDateDMY(c.last)),
-      c.days
-    ].join(','));
-  });
-  const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = `Ironmart_Customer_Intelligence_${fmtDateDMY(new Date().toISOString().slice(0,10)).replace(/\//g,'-')}.csv`;
-  a.click();
-  URL.revokeObjectURL(url);
+  const headers = ['CustomerName', 'TotalQty', 'ConfirmedQty', 'OpenQty', 'ClosedQty', 'TopSpec', 'LastConfirmedDate', 'DaysInactive', 'LastEnquiryDate'];
+  const rowsOut = sorted.map(c => [c.name, c.qty.toFixed(2), c.confQty.toFixed(2), c.openQty.toFixed(2), c.closedQty.toFixed(2), c.topSpec, fmtDateMDY(c.lastConf), c.days, fmtDateMDY(c.lastEnq)]);
+  triggerCsvDownload(`Ironmart_Customer_Intelligence_${dateStamp()}.csv`, headers, rowsOut);
 });
 
-// Boot & Auto-Connect to Google Sheet
+document.getElementById('downloadExecPerfCsvBtn').addEventListener('click', () => {
+  const st = tableState.execPerf;
+  if (!st.data.length) return;
+  const sorted = [...st.data].sort((a, b) => compareVals(a[st.sortKey], b[st.sortKey], st.sortDir));
+  const headers = ['Executive', 'OverallQty', 'Confirmed', 'Open', 'Closed', 'ConversionPct', 'TopSpecHandled'];
+  const rowsOut = sorted.map(e => [e.name, e.qty.toFixed(2), e.confQty.toFixed(2), e.openQty.toFixed(2), e.closedQty.toFixed(2), e.conv.toFixed(2), e.topSpec]);
+  triggerCsvDownload(`Ironmart_Sales_Executive_Performance_${dateStamp()}.csv`, headers, rowsOut);
+});
+
+document.getElementById('downloadExecRateCsvBtn').addEventListener('click', () => {
+  const st = tableState.execRate;
+  if (!st.data.length) return;
+  const execs = st.execs || [];
+  const sorted = [...st.data].sort((a, b) => compareVals(a[st.sortKey], b[st.sortKey], st.sortDir));
+  const headers = ['MaterialName', ...execs];
+  const rowsOut = sorted.map(row => [row.material, ...execs.map(x => (row.ratesByExec[x] !== undefined && row.ratesByExec[x] !== null) ? row.ratesByExec[x].toFixed(2) : '')]);
+  triggerCsvDownload(`Ironmart_Same_Material_Rate_Comparison_${dateStamp()}.csv`, headers, rowsOut);
+});
+
+document.getElementById('downloadEnquiryCsvBtn').addEventListener('click', () => {
+  const st = tableState.enquiryLog;
+  if (!st.data.length) return;
+  const sorted = [...st.data].sort((a, b) => compareVals(a[st.sortKey], b[st.sortKey], st.sortDir));
+  const headers = ['Date', 'CustomerName', 'SalesExecutive', 'Category', 'Grade', 'Thickness', 'Width', 'Length', 'Rate', 'Remarks', 'Qty', 'Status'];
+  const rowsOut = sorted.map(r => [fmtDateMDY(r.date), r.customer, r.salesExec, r.category, r.grade, r.thickness, r.width, r.length, r.rate.toFixed(2), r.remarks, r.qtyMt.toFixed(2), r.rawStatus || r.status]);
+  triggerCsvDownload(`Ironmart_Enquiry_Line_Items_${dateStamp()}.csv`, headers, rowsOut);
+});
+
+// =================== BOOT ===================
 initNWay();
 initCustomerIntelSort();
 initExecPerfSort();
+initEnquiryLogSort();
+initMiniTableSorts();
 window.addEventListener('DOMContentLoaded', () => loadFromGoogleSheet(false));
 </script>
 </body>
 </html>
+Analyzing
