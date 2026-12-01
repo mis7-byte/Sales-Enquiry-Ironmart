@@ -855,11 +855,76 @@ function showLoading(msg) { document.getElementById('loadingProgressText').textC
 function hideLoading() { document.getElementById('loadingOverlay').classList.add('hidden'); }
 
 function parseDateISO(raw) {
-  if (!raw) return '';
+  if (raw === null || raw === undefined || raw === '') return '';
+
+  // Handle Google Sheets / Excel serial dates
   if (typeof raw === 'number' && raw > 20000) {
-    const d = new Date(Math.floor(raw - 25569) * 86400 * 1000);
-    return d.toISOString().slice(0, 10);
+    const d = new Date(Math.round((raw - 25569) * 86400 * 1000));
+    return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}-${String(d.getUTCDate()).padStart(2, '0')}`;
   }
+
+  // Handle native Date objects if returned by a parser
+  if (raw instanceof Date && !Number.isNaN(raw.getTime())) {
+    return `${raw.getFullYear()}-${String(raw.getMonth() + 1).padStart(2, '0')}-${String(raw.getDate()).padStart(2, '0')}`;
+  }
+
+  const s = String(raw).trim();
+  if (!s) return '';
+
+  // 1. ISO / YYYY-MM-DD or YYYY/MM/DD (also handles timestamps like 2026-10-31T...)
+  const isoMatch = s.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})/);
+  if (isoMatch) {
+    const y = parseInt(isoMatch[1], 10);
+    const m = parseInt(isoMatch[2], 10);
+    const d = parseInt(isoMatch[3], 10);
+    if (m >= 1 && m <= 12 && d >= 1 && d <= 31) {
+      return `${y}-${String(m).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+    }
+  }
+
+  // 2. Day-first DD/MM/YYYY, D/M/YYYY, DD-MM-YYYY, or DD.MM.YYYY (with optional time)
+  const dmyMatch = s.match(/^(\d{1,2})[-/.](\d{1,2})[-/.](\d{4})(?:\s|$|T)/);
+  if (dmyMatch) {
+    const first = parseInt(dmyMatch[1], 10);
+    const second = parseInt(dmyMatch[2], 10);
+    const year = parseInt(dmyMatch[3], 10);
+
+    // Primary DD/MM/YYYY interpretation
+    if (second >= 1 && second <= 12 && first >= 1 && first <= 31) {
+      const check = new Date(Date.UTC(year, second - 1, first));
+      if (check.getUTCFullYear() === year && check.getUTCMonth() === second - 1 && check.getUTCDate() === first) {
+        return `${year}-${String(second).padStart(2, '0')}-${String(first).padStart(2, '0')}`;
+      }
+    }
+
+    // Fallback MM/DD/YYYY if first <= 12 and second > 12 (e.g. sheet mixed format)
+    if (first >= 1 && first <= 12 && second >= 1 && second <= 31) {
+      const checkAlt = new Date(Date.UTC(year, first - 1, second));
+      if (checkAlt.getUTCFullYear() === year && checkAlt.getUTCMonth() === first - 1 && checkAlt.getUTCDate() === second) {
+        return `${year}-${String(first).padStart(2, '0')}-${String(second).padStart(2, '0')}`;
+      }
+    }
+  }
+
+  // 3. Fallback for named month strings like "31 Oct 2026" or "Oct 31, 2026"
+  const d = new Date(s);
+  if (!Number.isNaN(d.getTime())) {
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  }
+  return '';
+}
+
+function parseIsoDayUtcMs(isoStr) {
+  if (!isoStr) return NaN;
+  const m = String(isoStr).trim().match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (!m) {
+    const parsed = parseDateISO(isoStr);
+    const pm = parsed.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if (!pm) return NaN;
+    return Date.UTC(parseInt(pm[1], 10), parseInt(pm[2], 10) - 1, parseInt(pm[3], 10));
+  }
+  return Date.UTC(parseInt(m[1], 10), parseInt(m[2], 10) - 1, parseInt(m[3], 10));
+}
   const s = String(raw).trim();
   const isoMatch = s.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})/);
   if (isoMatch) return `${isoMatch[1]}-${isoMatch[2].padStart(2,'0')}-${isoMatch[3].padStart(2,'0')}`;
@@ -1219,7 +1284,7 @@ function buildEnrichedRecords(rows) {
 
   const allDates = withOrders.map(r => r.date).filter(Boolean).sort();
   const maxDateStr = allDates[allDates.length - 1] || new Date().toISOString().slice(0, 10);
-  const maxMs = new Date(maxDateStr + 'T00:00:00').getTime();
+  const maxMs = parseIsoDayUtcMs(maxDateStr);
 
   const lastConf = new Map();
   const lastAny = new Map();
@@ -1236,8 +1301,9 @@ function buildEnrichedRecords(rows) {
     const la = lastAny.get(r.customerKey) || '';
     const basisDate = lc || la;
     let days = 0;
-    if (basisDate) {
-      days = Math.max(0, Math.round((maxMs - new Date(basisDate + 'T00:00:00').getTime()) / 86400000));
+    const basisMs = parseIsoDayUtcMs(basisDate);
+    if (Number.isFinite(maxMs) && Number.isFinite(basisMs)) {
+      days = Math.max(0, Math.round((maxMs - basisMs) / 86400000));
     }
     return {
       ...r,
@@ -1946,7 +2012,7 @@ function renderWatchlistTables(rows) {
   if (!activeRows.length) return;
   const allD = activeRows.map(r => r.date).filter(Boolean).sort();
   const refIso = allD[allD.length - 1] || new Date().toISOString().slice(0, 10);
-  const refMs = new Date(refIso + 'T00:00:00').getTime();
+  const refMs = parseIsoDayUtcMs(refIso);
   const sixtyDaysAgoMs = refMs - 60 * 86400000;
 
   const maxFreq60 = Math.max(1, parseInt(document.getElementById('freqMaxSelect').value, 10) || 2);
@@ -1993,8 +2059,8 @@ function renderWatchlistTables(rows) {
     vc.enquiries += 1;
 
     if (r.date) {
-      const rMs = new Date(r.date + 'T00:00:00').getTime();
-      if (rMs >= sixtyDaysAgoMs && rMs <= refMs) {
+      const rMs = parseIsoDayUtcMs(r.date);
+      if (Number.isFinite(rMs) && rMs >= sixtyDaysAgoMs && rMs <= refMs) {
         vc.enquiries60d += 1;
       }
     }
@@ -2016,8 +2082,9 @@ function renderWatchlistTables(rows) {
   viewCustMap.forEach((vc, k) => {
     const gc = globalCustMap.get(k) || { lastConf: '', lastAny: '', confirmedCount: 0 };
     const basisDate = gc.lastConf || gc.lastAny;
-    const daysSinceConf = basisDate
-      ? Math.max(0, Math.round((refMs - new Date(basisDate + 'T00:00:00').getTime()) / 86400000))
+    const basisMs = parseIsoDayUtcMs(basisDate);
+    const daysSinceConf = (Number.isFinite(refMs) && Number.isFinite(basisMs))
+      ? Math.max(0, Math.round((refMs - basisMs) / 86400000))
       : 9999;
 
     // 1. Lost Customers (> 90 Days)
