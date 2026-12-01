@@ -41,15 +41,6 @@ body { font-family:'Inter',sans-serif; background:#f8fafc; color:#0f172a; }
 </head>
 <body class="min-h-screen flex flex-col bg-slate-50 text-slate-900">
 
-<!-- LOADING OVERLAY -->
-<div id="loadingOverlay" class="hidden fixed inset-0 bg-slate-900/60 z-50 flex items-center justify-center p-4">
-  <div class="bg-white rounded-2xl p-6 shadow-2xl flex flex-col items-center gap-3 max-w-sm w-full">
-    <div class="animate-spin rounded-full h-10 w-10 border-4 border-blue-900 border-t-transparent"></div>
-    <div class="text-sm font-semibold text-slate-800">Syncing Google Sheet...</div>
-    <div id="loadingProgressText" class="text-xs text-slate-500 text-center">Connecting to EnquiryMaster…</div>
-  </div>
-</div>
-
 <!-- HEADER -->
 <header class="bg-white border-b border-slate-200 z-30 shadow-xs">
   <div class="max-w-[1800px] mx-auto px-3 sm:px-6 lg:px-8 py-3 sm:py-4 space-y-3">
@@ -851,8 +842,11 @@ function showBanner(msg, type = 'info') {
   t.textContent = msg;
 }
 function hideBanner() { document.getElementById('statusBanner').classList.add('hidden'); }
-function showLoading(msg) { document.getElementById('loadingProgressText').textContent = msg; document.getElementById('loadingOverlay').classList.remove('hidden'); }
-function hideLoading() { document.getElementById('loadingOverlay').classList.add('hidden'); }
+function showLoading(msg) {
+  const el = document.getElementById('loadingProgressText');
+  if (el && msg) el.textContent = msg;
+}
+function hideLoading() {}
 
 function parseDateISO(raw) {
   if (raw === null || raw === undefined || raw === '') return '';
@@ -871,7 +865,7 @@ function parseDateISO(raw) {
   const s = String(raw).trim();
   if (!s) return '';
 
-  // 1. ISO / YYYY-MM-DD or YYYY/MM/DD (also handles timestamps like 2026-10-31T...)
+  // 1. ISO / YYYY-MM-DD or YYYY/MM/DD (also handles timestamps like 2026-07-15T...)
   const isoMatch = s.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})/);
   if (isoMatch) {
     const y = parseInt(isoMatch[1], 10);
@@ -882,31 +876,22 @@ function parseDateISO(raw) {
     }
   }
 
-  // 2. Day-first DD/MM/YYYY, D/M/YYYY, DD-MM-YYYY, or DD.MM.YYYY (with optional time)
+  // 2. Strictly day-first DD/MM/YYYY, D/M/YYYY, DD-MM-YYYY, or DD.MM.YYYY (with optional time)
   const dmyMatch = s.match(/^(\d{1,2})[-/.](\d{1,2})[-/.](\d{4})(?:\s|$|T)/);
   if (dmyMatch) {
-    const first = parseInt(dmyMatch[1], 10);
-    const second = parseInt(dmyMatch[2], 10);
+    const day = parseInt(dmyMatch[1], 10);
+    const month = parseInt(dmyMatch[2], 10);
     const year = parseInt(dmyMatch[3], 10);
 
-    // Primary DD/MM/YYYY interpretation
-    if (second >= 1 && second <= 12 && first >= 1 && first <= 31) {
-      const check = new Date(Date.UTC(year, second - 1, first));
-      if (check.getUTCFullYear() === year && check.getUTCMonth() === second - 1 && check.getUTCDate() === first) {
-        return `${year}-${String(second).padStart(2, '0')}-${String(first).padStart(2, '0')}`;
-      }
-    }
-
-    // Fallback MM/DD/YYYY if first <= 12 and second > 12 (e.g. sheet mixed format)
-    if (first >= 1 && first <= 12 && second >= 1 && second <= 31) {
-      const checkAlt = new Date(Date.UTC(year, first - 1, second));
-      if (checkAlt.getUTCFullYear() === year && checkAlt.getUTCMonth() === first - 1 && checkAlt.getUTCDate() === second) {
-        return `${year}-${String(first).padStart(2, '0')}-${String(second).padStart(2, '0')}`;
+    if (month >= 1 && month <= 12 && day >= 1 && day <= 31) {
+      const check = new Date(Date.UTC(year, month - 1, day));
+      if (check.getUTCFullYear() === year && check.getUTCMonth() === month - 1 && check.getUTCDate() === day) {
+        return `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
       }
     }
   }
 
-  // 3. Fallback for named month strings like "31 Oct 2026" or "Oct 31, 2026"
+  // 3. Fallback for named month strings like "15 Jul 2026"
   const d = new Date(s);
   if (!Number.isNaN(d.getTime())) {
     return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -1267,7 +1252,7 @@ function buildEnrichedRecords(rows) {
   });
 
   const allDates = withOrders.map(r => r.date).filter(Boolean).sort();
-  const maxDateStr = allDates[allDates.length - 1] || new Date().toISOString().slice(0, 10);
+  const maxDateStr = allDates[allDates.length - 1] || '';
   const maxMs = parseIsoDayUtcMs(maxDateStr);
 
   const lastConf = new Map();
@@ -1286,8 +1271,8 @@ function buildEnrichedRecords(rows) {
     const basisDate = lc || la;
     let days = 0;
     const basisMs = parseIsoDayUtcMs(basisDate);
-    if (Number.isFinite(maxMs) && Number.isFinite(basisMs)) {
-      days = Math.max(0, Math.round((maxMs - basisMs) / 86400000));
+    if (Number.isFinite(maxMs) && Number.isFinite(basisMs) && maxMs >= basisMs) {
+      days = Math.round((maxMs - basisMs) / 86400000);
     }
     return {
       ...r,
@@ -1303,7 +1288,6 @@ function buildEnrichedRecords(rows) {
 async function loadFromGoogleSheet(preserveFilters = false) {
   const syncIcon = document.getElementById('syncIcon');
   if (syncIcon) syncIcon.classList.add('animate-spin');
-  showLoading(`Fetching live data from "${GOOGLE_SHEET_TAB}"...`);
 
   try {
     const url = `${GOOGLE_SHEET_CSV_URL}&_t=${Date.now()}`;
@@ -1318,7 +1302,6 @@ async function loadFromGoogleSheet(preserveFilters = false) {
       throw new Error('Google Sheet is private. Please set General Access to "Anyone with the link" (Viewer).');
     }
 
-    showLoading(`Parsing "${GOOGLE_SHEET_TAB}" records...`);
     const wb = XLSX.read(csvText, { type: 'string', raw: true });
     const sheet = wb.Sheets[wb.SheetNames[0]];
     const rows = XLSX.utils.sheet_to_json(sheet, { defval: '' });
@@ -1337,10 +1320,8 @@ async function loadFromGoogleSheet(preserveFilters = false) {
     if (preserveFilters) renderAll();
     else resetFilters();
 
-    hideLoading();
     showBanner(`Synced ${fmt(activeRows.length)} rows from ${GOOGLE_SHEET_TAB} at ${nowTime}.`, 'success');
   } catch (err) {
-    hideLoading();
     const badge = document.getElementById('datasetBadge');
     badge.textContent = `Google Sheet Sync Failed`;
     badge.className = "inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] sm:text-xs font-semibold bg-rose-50 text-rose-900 border border-rose-200 truncate";
@@ -1353,32 +1334,25 @@ async function loadFromGoogleSheet(preserveFilters = false) {
 // =================== LOCAL FILE UPLOAD ===================
 function handleFileUpload(file) {
   if (!file) return;
-  showLoading("Reading local file...");
   const reader = new FileReader();
   reader.onload = e => {
     try {
       const data = new Uint8Array(e.target.result);
       const wb = XLSX.read(data, { type: 'array', cellDates: false });
       const sheetName = wb.SheetNames.includes(GOOGLE_SHEET_TAB) ? GOOGLE_SHEET_TAB : wb.SheetNames[0];
-      showLoading(`Parsing sheet "${sheetName}"...`);
       const rows = XLSX.utils.sheet_to_json(wb.Sheets[sheetName], { defval: '' });
 
-      showLoading(`Processing ${rows.length} rows...`);
-      setTimeout(() => {
-        activeRows = buildEnrichedRecords(rows);
-        if (!activeRows.length) throw new Error("No valid customer rows found.");
+      activeRows = buildEnrichedRecords(rows);
+      if (!activeRows.length) throw new Error("No valid customer rows found.");
 
-        document.getElementById('uploadFileName').textContent = file.name;
-        document.getElementById('datasetBadge').textContent = `${file.name} (${sheetName}) • ${fmt(activeRows.length)} rows`;
-        document.getElementById('datasetBadge').className = "inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] sm:text-xs font-semibold bg-blue-50 text-blue-900 border border-blue-200 truncate";
+      document.getElementById('uploadFileName').textContent = file.name;
+      document.getElementById('datasetBadge').textContent = `${file.name} (${sheetName}) • ${fmt(activeRows.length)} rows`;
+      document.getElementById('datasetBadge').className = "inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] sm:text-xs font-semibold bg-blue-50 text-blue-900 border border-blue-200 truncate";
 
-        populateFilters();
-        resetFilters();
-        hideLoading();
-        showBanner(`Loaded ${fmt(activeRows.length)} rows from "${file.name}".`, 'success');
-      }, 50);
+      populateFilters();
+      resetFilters();
+      showBanner(`Loaded ${fmt(activeRows.length)} rows from "${file.name}".`, 'success');
     } catch (err) {
-      hideLoading();
       showBanner(`Error: ${err.message}`, 'error');
     }
   };
@@ -1995,9 +1969,9 @@ function isMaterialOrRateIssue(row) {
 function renderWatchlistTables(rows) {
   if (!activeRows.length) return;
   const allD = activeRows.map(r => r.date).filter(Boolean).sort();
-  const refIso = allD[allD.length - 1] || new Date().toISOString().slice(0, 10);
+  const refIso = allD[allD.length - 1] || '';
   const refMs = parseIsoDayUtcMs(refIso);
-  const sixtyDaysAgoMs = refMs - 60 * 86400000;
+  const sixtyDaysAgoMs = Number.isFinite(refMs) ? (refMs - 60 * 86400000) : NaN;
 
   const maxFreq60 = Math.max(1, parseInt(document.getElementById('freqMaxSelect').value, 10) || 2);
   const rawDesiredQty = document.getElementById('desiredQtyInput').value;
@@ -2042,7 +2016,7 @@ function renderWatchlistTables(rows) {
     if (r.status === 'CONFIRMED') vc.confQty += r.qtyMt;
     vc.enquiries += 1;
 
-    if (r.date) {
+    if (r.date && Number.isFinite(refMs) && Number.isFinite(sixtyDaysAgoMs)) {
       const rMs = parseIsoDayUtcMs(r.date);
       if (Number.isFinite(rMs) && rMs >= sixtyDaysAgoMs && rMs <= refMs) {
         vc.enquiries60d += 1;
@@ -2067,9 +2041,9 @@ function renderWatchlistTables(rows) {
     const gc = globalCustMap.get(k) || { lastConf: '', lastAny: '', confirmedCount: 0 };
     const basisDate = gc.lastConf || gc.lastAny;
     const basisMs = parseIsoDayUtcMs(basisDate);
-    const daysSinceConf = (Number.isFinite(refMs) && Number.isFinite(basisMs))
-      ? Math.max(0, Math.round((refMs - basisMs) / 86400000))
-      : 9999;
+    const daysSinceConf = (Number.isFinite(refMs) && Number.isFinite(basisMs) && refMs >= basisMs)
+      ? Math.round((refMs - basisMs) / 86400000)
+      : 0;
 
     // 1. Lost Customers (> 90 Days)
     if (daysSinceConf > 90) {
